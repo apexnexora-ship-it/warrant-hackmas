@@ -90,6 +90,8 @@ target is submit before **1 Jan 2027 15:00 WIB**, aiming 14:00 WIB.
 - The brief covers public GitHub data for visitors; owner filing
   uses the owner's connector and repo.
 - Audit hash-chain is internal consistency, not tamper-proofing.
+- Evidence receipts are unsigned state: anyone who can write the state file
+  can forge a receipt; it is not independent attestation.
 - Box connector is off; GitHub is the one connector.
 - Rp0 is inside the $1 welcome credit, not free forever.
 

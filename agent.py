@@ -665,14 +665,14 @@ a{color:var(--ink);font-weight:650;text-decoration-color:var(--lamp);text-underl
 .topbar-in{max-width:1120px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .logo{width:40px;height:40px;flex:none}.wordmark{font:900 19px/1 var(--sans);letter-spacing:.02em}.wordmark small{display:block;font:700 8px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--lamp);margin-top:5px}
 .topbar nav{display:flex;gap:26px;margin-left:auto}.topbar nav a{text-decoration:none;font-size:13.5px;font-weight:600;min-height:44px;display:flex;align-items:center}
-.badge{font:800 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lamp)}
+.badge{margin-left:auto;font:800 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lamp)}
 .badge:before{content:"● ";font-size:8px}
 main{max-width:1120px;margin:0 auto;padding:0 28px 90px}section[id]{scroll-margin-top:90px}
 .dateline{font:700 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0;padding:18px 0 0}
 .tick{color:var(--lamp)}
-.hero{padding:34px 0 30px;border-bottom:3px solid var(--lamp);display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
+.hero{padding:34px 0 30px;min-height:calc(100vh - 150px);display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
 .sample{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--lamp);padding:22px 24px}
-.sample h2{margin:0 0 4px;font:800 20px var(--sans);letter-spacing:-.02em}.sample ol{margin:14px 0 0;padding:0;list-style:none}.sample li{padding:12px 0;border-top:1px solid var(--line)}.sample li a,.touch h3 a{text-decoration:none}.sample li a:hover,.touch h3 a:hover{color:var(--mint)}.sample .n{font:900 13px var(--mono);color:var(--lamp);margin-right:10px}.sample p{margin:4px 0 0;color:#cfc9ba;font-size:14px}.sample .sweater{text-align:center;margin-top:16px}.sample .sweater svg{width:340px;max-width:100%}
+.sample h2{margin:0 0 4px;font:800 20px var(--sans);letter-spacing:-.02em}.sample ol{margin:14px 0 0;padding:0;list-style:none}.sample li{padding:12px 0;border-top:1px solid var(--line)}.sample li a,.touch h3 a{text-decoration:none}.sample li a:hover,.touch h3 a:hover{color:var(--mint)}.sample .n{font:900 13px var(--mono);color:var(--lamp);margin-right:10px}.sample p{margin:4px 0 0;color:#cfc9ba;font-size:14px}.sample .sweater{text-align:center;margin-top:16px}.sample .touch{grid-template-columns:56px 1fr;gap:14px;padding:14px 0}.sample .num{font-size:38px}.sample .touch h3{font-size:20px}.sample .sweater svg{width:300px;max-width:100%}
 .eyebrow{font:900 11px var(--mono);letter-spacing:.34em;text-transform:uppercase;color:var(--lamp);margin:0 0 20px}
 .hero h1{margin:0;font:900 clamp(46px,6.5vw,84px)/.95 var(--sans);letter-spacing:-.045em;text-transform:uppercase}
 .hero-sub{margin:18px 0 0;font-size:17px;color:#cfc9ba;max-width:52ch}
@@ -704,7 +704,7 @@ button.ok{background:var(--lamp);border-color:var(--lamp);color:#14171d}button.o
 .panel form{margin-top:14px}.sub{color:var(--mut);max-width:72ch}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:9px}.dot.on{background:var(--green)}.dot.off{background:var(--lamp)}
 .inline{display:inline-flex;gap:8px;align-items:center}.inline input{min-height:44px;width:150px}.inline button{min-height:44px;padding:6px 16px}
-footer{border-top:3px solid var(--lamp);margin-top:64px;padding-top:20px;color:var(--mut);font-size:13px;display:flex;gap:26px;flex-wrap:wrap}
+footer{border-top:3px solid var(--lamp);margin-top:28px;align-items:center;padding-top:20px;color:var(--mut);font-size:13px;display:flex;gap:26px;flex-wrap:wrap}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hero{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}.touch{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
 @media(max-width:860px){.hero{grid-template-columns:1fr}}
@@ -1061,56 +1061,25 @@ def _wib(ts):
 def page(s, msg="", owner=False, shift=None, shift_user=""):
     can_mutate = LOCAL_DEMO or owner
     conn = connectors(); e = html.escape
-    now_local = datetime.now(timezone(timedelta(hours=7)))
     live = any(c['live'] for c in conn)
-    cn = "".join(f"<li><span class='dot {'on' if c['live'] else 'off'}' aria-hidden=true></span><b>{e(c['connector'])}</b> {e(c['match'])}{' · LIVE '+str(c.get('status'))+' as '+e(c.get('proof','')) if c['live'] else ' · '+e(c.get('next_step',''))}</li>" for c in conn)
+    # One output: the brief. Sample (real, filed) until a sweep runs.
     if shift and shift.get("ok"):
         b = shift["brief"]
         rows = "".join(
             f"<li class=touch><span class=num>0{i+1}</span><div><p class=kind>{e(t['kind'])} · {e(t['where'])} · {t['age_days']}d</p>"
             f"<h3><a href=\"{e(t['url'],quote=True)}\" rel=noopener>{e(t['title'])}</a></h3><p class=why>{e(t['why'])}</p></div></li>"
-            for i,t in enumerate(b["touch_today"])) or "<li class=touch><div><h3>Quiet night.</h3><p class=why>Nothing waiting on you. The shift found no open reviews, assigned issues, or stale repos.</p></div></li>"
-        brief_html = f"""<section class=brief aria-label='morning brief'>
-<p class=brief-head>Morning brief · @{e(b['user'])} · {b['activity']['repos']} repos swept · {b['activity']['prs_waiting']} PRs waiting · {b['activity']['open_issues']} issues assigned</p>
+            for i,t in enumerate(b["touch_today"])) or "<li class=touch><div><h3>Quiet night.</h3><p class=why>Nothing waiting on you.</p></div></li>"
+        output = f"""<aside class=sample aria-label='morning brief'>
+<p class=brief-head>Morning brief · @{e(b['user'])}</p>
 <ol class=touches>{rows}</ol>
-<div class=sweater-row><div class=sweater>{sweater(b['sweater_seed'])}</div>
-<div><h2>Knitted from the night's work</h2><p>Fair-isle pattern seeded by your activity — repos, stars, waiting PRs. Same night, same sweater. Seed <code>{e(b['sweater_seed'])}</code>.</p>
-{('<form method=post action=/file-brief><input type=hidden name=user value="'+e(b['user'],quote=True)+'"><button class=ok>File this brief as a GitHub issue</button></form>') if can_mutate else '<p class=mut>Owner can file this brief as an issue through the connector.</p>'}
-</div></div></section>"""
+<div class=sweater>{sweater(b['sweater_seed'])}</div>
+<p class=mut>Knitted from the night's work. Same night, same sweater.</p>
+{('<form method=post action=/file-brief><input type=hidden name=user value="'+e(b['user'],quote=True)+'"><button class=ok>File this brief as a GitHub issue</button></form>') if can_mutate else ''}
+</aside>"""
     elif shift and not shift.get("ok"):
-        brief_html = f"<section class=brief><p class=msg role=status>Shift could not sweep: {e(str(shift.get('error','')))}. Outside a Sprite the connector honestly reads unavailable-local.</p></section>"
+        output = f"<aside class=sample aria-label='morning brief'><p class=msg role=status>Shift could not sweep: {e(str(shift.get('error','')))}.</p></aside>"
     else:
-        brief_html = "" 
-    owner_html = ""
-    if can_mutate:
-        ranked, blocks = plan(s)
-        bl = "".join(f"<li>{b['start']} · {e(b['title'])} · score {b['score']}</li>" for b in blocks) or "<li>Nothing in plan.</li>"
-        owner_html = f"""<section class=panel aria-label='owner desk'><h2>Owner desk</h2>
-<p class=sub>Import assigned issues, file the plan, verify evidence. Visitor view stays read-only; private items hidden.</p>
-<ul>{bl}</ul>
-<form method=post action=/import-github><button>Import my assigned GitHub issues</button></form>
-<form method=post action=/publish><button>File today’s plan as GitHub issue</button></form></section>"""
-    head = """<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>
-<meta name=description content='Second Shift: a night-shift agent on a Fly Sprite that sweeps your GitHub through a Sprites connector and leaves a morning brief.'>
-<link rel=icon href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%2314171d%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2222%22%20r%3D%2211%22%20fill%3D%22%23f2b33d%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2246%22%20width%3D%2240%22%20height%3D%225%22%20fill%3D%22%23e8e4d8%22%2F%3E%3C%2Fsvg%3E">
-<title>Second Shift — the night shift for your GitHub</title><style>"""
-    body = f"""</style><a class=skiplink href=#main>Skip to brief</a>
-<header class=topbar><div class=topbar-in>{LOGO}<div class=wordmark>SECOND&nbsp;SHIFT<small>night crew · est. tonight</small></div>
-<nav><a href=#brief>Brief</a><a href=#connector>Connector</a><a href=#memory>Log</a></nav>
-<span class=badge>{'connector LIVE' if live else 'local demo · not LIVE yet'}</span></div></header>
-<main id=main tabindex=-1>
-<p class=dateline>Fly.io Hack-mas · {now_local.strftime('%a %d %b %Y')} · shift clock <span class=tick id=tick>{now_local.strftime('%H:%M')}</span> WIB{' · read-only demo' if not can_mutate else ''}</p>
-<section class=hero><div>
-<p class=eyebrow>While you sleep</p>
-<h1>We work<br>the night<br>shift.</h1>
-<p class=hero-sub>An agent on a Fly Sprite sweeps your GitHub overnight and leaves three things worth touching today.</p>
-<form method=get action=/ class=sweep id=brief>
-<label for=user>GitHub username</label>
-<div class=sweep-row><input id=user name=user value="{e(shift_user,quote=True)}" placeholder='octocat' maxlength=39 autocomplete=off required>
-<button class=ok>Start the sweep</button></div>
-<p class=mut>Public data only. Nothing saved for visitors.</p></form>
-<div class=proof aria-label='proof'><div><b>Issue #2 filed</b><span>last night's brief, on GitHub</span></div><div><b>{'Connector LIVE' if live else 'Connector ready'}</b><span>key stays off the Sprite</span></div><div><b>82/82 tests</b><span>deterministic, no model call</span></div></div></div>
-<aside class=sample aria-label='sample morning brief'>
+        output = f"""<aside class=sample aria-label='sample morning brief'>
 <p class=brief-head>Last night's brief · real, filed</p>
 <h2>Morning brief for @apexnexora-ship-it</h2>
 <p><a href="https://github.com/apexnexora-ship-it/warrant-hackmas/issues/2" rel=noopener>Read it on GitHub, issue #2</a></p>
@@ -1121,17 +1090,32 @@ def page(s, msg="", owner=False, shift=None, shift_user=""):
 </ol>
 <div class=sweater>{sweater('0e01b3197259e038')}</div>
 <p class=mut>Knitted from that night's work. Yours will differ.</p>
-</aside></section>
+</aside>"""
+    owner_links = ("""<form method=post action=/import-github class=inline><button>Import issues</button></form>
+<form method=post action=/publish class=inline><button>File plan</button></form>""" if can_mutate else
+        '<form method=post action=/unlock class=inline><input type=password name=token placeholder="owner" autocomplete=off aria-label="owner token to unlock"><button>Unlock</button></form>')
+    head = """<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>
+<meta name=description content='Second Shift: type a GitHub username; the night shift sweeps it and leaves three things worth touching today.'>
+<link rel=icon href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%2314171d%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2222%22%20r%3D%2211%22%20fill%3D%22%23f2b33d%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2246%22%20width%3D%2240%22%20height%3D%225%22%20fill%3D%22%23e8e4d8%22%2F%3E%3C%2Fsvg%3E">
+<title>Second Shift — the night shift for your GitHub</title><style>"""
+    body = f"""</style><a class=skiplink href=#main>Skip to brief</a>
+<header class=topbar><div class=topbar-in>{LOGO}<div class=wordmark>SECOND&nbsp;SHIFT<small>night crew · est. tonight</small></div>
+<span class=badge>{'connector LIVE' if live else 'local demo · not LIVE yet'}</span></div></header>
+<main id=main tabindex=-1>
+<section class=hero><div>
+<p class=eyebrow>While you sleep</p>
+<h1>We work<br>the night<br>shift.</h1>
+<p class=hero-sub>Type a GitHub username; the night shift sweeps it and leaves three things worth touching today, plus a sweater knitted from the work.</p>
+<form method=get action=/ class=sweep id=brief>
+<label for=user>GitHub username</label>
+<div class=sweep-row><input id=user name=user value="{e(shift_user,quote=True)}" placeholder='octocat' maxlength=39 autocomplete=off required>
+<button class=ok>Start the sweep</button></div>
+<p class=mut>Public data only. Nothing saved for visitors.{' read-only demo.' if not can_mutate else ''}</p></form>
 {f'<p class=msg role=status>{e(msg)}</p>' if msg else ''}
-{brief_html}
-{owner_html}
-<section class=panel id=connector aria-label='connectors'><h2>The connector does the work</h2>
-<p class=sub>GitHub calls go through the Sprites connector, so the key never enters the Sprite.</p>
-<ul>{cn}</ul></section>
-<section class=panel id=memory aria-label='shift log'><h2>Shift log</h2>
-<p>{len(s['audit'])} event{'' if len(s['audit'])==1 else 's'} logged{' · private events withheld' if s.get('audit_view') else ''}</p>
-<ul>{''.join(f"<li><time>{e(_wib(a['ts']))} WIB</time> {e(a['event'])}</li>" for a in s['audit'][-8:][::-1]) or '<li>Quiet so far.</li>'}</ul></section>
-<footer><span>Second Shift · Hack-mas 2026</span><a href=/api/brief>/api/brief</a><a href=/api/evidence>/api/evidence</a><a href=/health>/health</a><span>Clock out. We clock in.</span>{'' if can_mutate else '<form method=post action=/unlock class=inline><input type=password name=token placeholder="owner" autocomplete=off aria-label="owner token to unlock"><button>Unlock</button></form>'}</footer>
+</div>
+{output}
+</section>
+<footer><span>Second Shift · Hack-mas 2026</span><a href=/api/evidence>connector</a><a href=/api/brief>log</a><a href=/health>health</a>{owner_links}</footer>
 </main><script src=/app.js defer></script></html>"""
     return head + CSS + body
 

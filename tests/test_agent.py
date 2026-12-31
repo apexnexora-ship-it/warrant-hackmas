@@ -57,7 +57,10 @@ class TC3(unittest.TestCase):
     def test_import_github_honest_local(self):
         r=import_github(copy.deepcopy(SEED)); self.assertFalse(r["ok"])
     def test_memory_panel_visible(self):
-        s=copy.deepcopy(SEED); apply_decision(s,"trap","skip"); self.assertIn("decision skip trap",page(s))
+        # One-screen page: log lives behind footer link, audit stays in state.
+        s=copy.deepcopy(SEED); apply_decision(s,"trap","skip")
+        self.assertTrue(any("decision skip trap" in a["event"] for a in s["audit"]))
+        h=page(s); self.assertIn("href=/api/brief>log",h); self.assertNotIn("Shift log",h)
 
 class TC4(unittest.TestCase):
     def test_fake_example_evidence_no_points(self):
