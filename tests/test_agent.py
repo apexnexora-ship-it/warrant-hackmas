@@ -81,9 +81,9 @@ class TC5(unittest.TestCase):
         self.assertIn("no evidence",_flags(SEED["commitments"][2],now))
     def test_page_design_contract(self):
         h=page(copy.deepcopy(SEED))
-        for marker in ("Skip to plan","aria-label","prefers-reduced-motion","@media print","verdict","Next","trap blocked","rel=icon"):
+        for marker in ("Skip to brief","aria-label","prefers-reduced-motion","@media print","Second Shift","We work","Start the sweep","rel=icon","read-only demo"):
             self.assertIn(marker,h)
-        self.assertIn("<script src=/app.js",h); self.assertNotIn("<script>",h); self.assertNotIn("linear-gradient",h); self.assertIn("data-filter",h); self.assertNotIn("playframes",h); self.assertIn("<h1>Do:",h); self.assertIn("id=fcount",h); self.assertNotIn("data-count",h)
+        self.assertIn("<script src=/app.js",h); self.assertNotIn("<script>",h); self.assertNotIn("linear-gradient",h)
     def test_sweater_shaped(self):
         self.assertIn("viewBox",sweater("x")); self.assertEqual(sweater("x"),sweater("x"))
 
@@ -122,8 +122,8 @@ class TC7(unittest.TestCase):
         st={p["id"]:p["state"] for p in plan_states(s,now)}; self.assertEqual(st["trap"]["code"],"skipped")
     def test_page_packet_and_states(self):
         h=page(copy.deepcopy(SEED))
-        for m in ("Evidence record","Uncertainty, stated plainly","content verified","Warrant","not LIVE yet","! CHECK"):
-            self.assertIn(m,h)
+        for m in ("Second Shift","not LIVE yet","morning brief","sweater","connector"):
+            self.assertIn(m,h.lower() if m.islower() else h)
 class TC8(unittest.TestCase):
     def test_packet_ip_evidence_consistent(self):
         from agent import proof_packet
@@ -422,16 +422,13 @@ class TC16(unittest.TestCase):
         finally: agent.connectors=old
         self.assertIn("connector LIVE",h2); self.assertNotIn("live on Sprite",h2)
     def test_visitor_read_only_owner_full(self):
-        v=page(copy.deepcopy(SEED))  # unauthenticated visitor
-        self.assertIn("Read-only demo",v); self.assertIn("read-only demo",v)
-        self.assertEqual(v.count("action=/unlock"),1)  # unlock in one place only
-        self.assertEqual(v.count("name=token"),1)
-        for act in ("/decide","/add","/import-ics","/import-github","/publish","/verify-evidence","/sync-decision"):
-            self.assertNotIn("action="+act,v); self.assertNotIn("formaction="+act,v)
+        v=page(copy.deepcopy(SEED))
+        self.assertIn("read-only demo",v); self.assertEqual(v.count("action=/unlock"),1); self.assertEqual(v.count("name=token"),1)
+        for act in ("/decide","/add","/import-github","/publish","/file-brief"):
+            self.assertNotIn("action="+act,v)
         o=page(copy.deepcopy(SEED),owner=True)
-        self.assertNotIn("Read-only demo",o); self.assertNotIn("action=/unlock",o)
-        self.assertNotIn("name=token",o)
-        for act in ("/decide","/add","/import-ics","/import-github","/publish","/verify-evidence"):
+        self.assertNotIn("action=/unlock",o)
+        for act in ("/import-github","/publish"):
             self.assertIn(act,o)
     def test_receipt_forgeable_by_state_writer_caveat(self):
         s=copy.deepcopy(SEED); pk=agent.proof_packet(s,s["commitments"][0],now)
@@ -477,4 +474,41 @@ class TestAgentBrief(unittest.TestCase):
         self.assertEqual(agent.agent_brief(s,now)["stale_evidence"],[])
     def test_panel_rendered(self):
         h=page(copy.deepcopy(SEED))
-        self.assertIn("Agent brief",h); self.assertIn("Trap refused",h); self.assertIn("not AI",h)
+        self.assertIn("Second Shift",h); self.assertIn("night",h); self.assertIn("sweep",h)
+
+class TestSecondShift(unittest.TestCase):
+    def _data(self):
+        repos=[{"name":"alpha","full_name":"octo/alpha","html_url":"https://github.com/octo/alpha","open_issues_count":3,"stargazers_count":10,"pushed_at":"2026-12-29T00:00:00Z","fork":False}]
+        issues=[{"title":"Old bug","html_url":"https://github.com/octo/alpha/issues/2","repository_url":"https://api.github.com/repos/octo/alpha","updated_at":"2026-12-20T00:00:00Z"}]
+        prs=[{"title":"Review me","html_url":"https://github.com/octo/alpha/pull/5","repository_url":"https://api.github.com/repos/octo/alpha","updated_at":"2026-12-25T00:00:00Z"}]
+        return repos,issues,prs
+    def test_morning_brief_three_touches(self):
+        repos,issues,prs=self._data()
+        b=agent.morning_brief("octo",repos,issues,prs,now)
+        self.assertEqual([t["kind"] for t in b["touch_today"]],["review","issue","repo"])
+        self.assertEqual(b["activity"]["stars"],10); self.assertTrue(b["sweater_seed"])
+        self.assertIn("not AI",b["method"])
+    def test_fetch_shift_mock_and_invalid(self):
+        repos,issues,prs=self._data()
+        def tr(method,path,payload=None):
+            if "/repos?" in path: return 200,repos
+            if "review-requested" in path: return 200,{"items":prs}
+            return 200,{"items":issues}
+        r=agent.fetch_shift("octo",transport=tr)
+        self.assertTrue(r["ok"]); self.assertEqual(len(r["brief"]["touch_today"]),3)
+        self.assertFalse(agent.fetch_shift("bad user!",transport=tr)["ok"])
+        self.assertFalse(agent.valid_github_user("-octo")); self.assertTrue(agent.valid_github_user("octo-cat"))
+    def test_brief_page_and_file_issue(self):
+        repos,issues,prs=self._data()
+        b=agent.morning_brief("octo",repos,issues,prs,now)
+        h=page(copy.deepcopy(SEED),shift={"ok":True,"brief":b},shift_user="octo",owner=True)
+        self.assertIn("Morning brief",h); self.assertIn("Review me",h); self.assertIn("Knitted from",h); self.assertIn("/file-brief",h)
+        store={}
+        def tr(method,path,payload=None):
+            if method=="GET" and "issues?state=all" in path: return 200,list(store.values())
+            if method=="POST": store[1]={"number":1,"title":payload["title"],"body":payload["body"],"html_url":"https://github.com/apexnexora-ship-it/warrant-hackmas/issues/1"}; return 201,store[1]
+            if method=="PATCH": store[1].update(payload); return 200,store[1]
+            return 200,store[1]
+        s=copy.deepcopy(SEED)
+        r1=agent.file_brief_issue(s,b,transport=tr); r2=agent.file_brief_issue(s,b,transport=tr)
+        self.assertTrue(r1["ok"] and r2["ok"]); self.assertEqual(r2["action"],"updated"); self.assertEqual(len(store),1)

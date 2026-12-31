@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Warrant - personal agent for Fly.io Hack-mas 2026. Stdlib only.
+"""Second Shift - night-shift GitHub agent for Fly.io Hack-mas 2026. Stdlib only.
 Runs locally and on a Fly Sprite. GitHub Sprites connector is discovered with
 `sprite-env connectors find github`; calls go to gateway_base_url with no
 Authorization header, so the key never enters the Sprite. Outside a Sprite
@@ -650,91 +650,60 @@ def sweater(seed):
 LOGO = """<svg class=logo viewBox='0 0 64 64' aria-hidden=true focusable=false><circle cx='32' cy='32' r='30' fill='#bc2415'/><path d='M14 20l7 24 6-15 5 12 5-12 6 15 7-24' fill='none' stroke='#faf9f5' stroke-width='6' stroke-linecap='square' stroke-linejoin='miter'/></svg>"""
 
 CSS = """
-:root{--ink:#131311;--paper:#faf9f5;--mut:#6d6c66;--line:#dcd9d0;--seal:#bc2415;--green:#17603c;--amber:#8a5a05;--focus:#175cd3;--sans:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-::selection{background:var(--seal);color:#fff}
-.skiplink{position:absolute;left:-9999px}.skiplink:focus{left:12px;top:12px;background:#fff;padding:10px 14px;z-index:30}
-a{color:var(--ink);font-weight:650;text-decoration-color:var(--seal);text-underline-offset:3px}a:hover{color:var(--seal)}
+:root{--ink:#e8e4d8;--paper:#14171d;--panel:#1b1f27;--mut:#9a958a;--line:#333947;--lamp:#f2b33d;--green:#7fc97f;--focus:#f2b33d;--sans:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--lamp);color:#14171d}
+.skiplink{position:absolute;left:-9999px}.skiplink:focus{left:12px;top:12px;background:var(--lamp);color:#14171d;padding:10px 14px;z-index:30}
+a{color:var(--ink);font-weight:650;text-decoration-color:var(--lamp);text-underline-offset:3px}a:hover{color:var(--lamp)}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-.topbar{border-bottom:1px solid var(--ink);position:sticky;top:0;z-index:20;background:var(--paper)}
-.topbar-in{max-width:1180px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{width:34px;height:34px;flex:none}.wordmark{font:800 20px/1 var(--sans);letter-spacing:-.04em}
-.wordmark small{display:block;font:700 8px var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--mut);margin-top:4px}
-.topbar nav{display:flex;gap:26px;margin-left:auto}.topbar nav a{text-decoration:none;font-size:13.5px;font-weight:600;padding:8px 0;min-height:44px;display:flex;align-items:center;border-bottom:2px solid transparent}
-.topbar nav a:hover{border-bottom-color:var(--seal);color:var(--ink)}
-.badge{font:800 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--seal)}
+.topbar{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:var(--paper)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.wordmark{font:900 19px/1 var(--sans);letter-spacing:.02em}.wordmark small{display:block;font:700 8px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--lamp);margin-top:5px}
+.topbar nav{display:flex;gap:26px;margin-left:auto}.topbar nav a{text-decoration:none;font-size:13.5px;font-weight:600;min-height:44px;display:flex;align-items:center}
+.badge{font:800 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lamp)}
 .badge:before{content:"● ";font-size:8px}
-section[id],h2[id]{scroll-margin-top:90px}main{max-width:1180px;margin:0 auto;padding:0 28px 90px}
+main{max-width:1120px;margin:0 auto;padding:0 28px 90px}section[id]{scroll-margin-top:90px}
 .dateline{font:700 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0;padding:18px 0 0}
-.decision{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;padding:56px 0 44px;border-bottom:3px solid var(--ink)}
-.decision h1{margin:0;font:800 clamp(44px,7vw,92px)/.98 var(--sans);letter-spacing:-.05em;max-width:13ch;text-wrap:balance}
-.decision h1:before{content:"THE DECISION";display:block;font:800 11px var(--mono);letter-spacing:.3em;color:var(--seal);margin-bottom:22px}
-.decision-sub{margin:26px 0 0;font-size:17px;color:#3d3d38;max-width:56ch}
-.hero-verdict{text-align:right;line-height:.85}
-.hero-verdict b{display:block;font:800 clamp(110px,16vw,210px)/.85 var(--sans);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
-.hero-verdict span{display:block;margin-top:14px;font:900 15px var(--mono);letter-spacing:.34em;color:var(--seal)}
-.hero-verdict small{display:block;margin-top:8px;font:700 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
-.sr-only{position:absolute;left:-9999px}
-.lede{margin:0;color:#3d3d38;font-size:16px;max-width:52ch}
-.msg{border-left:3px solid var(--seal);padding:6px 0 6px 16px;margin:24px 0 0;font-weight:600;max-width:72ch}
-.meta{margin:12px 0 0;color:var(--mut);font-size:13px}
-.planstrip{padding:34px 0 8px;border-bottom:1px solid var(--line)}
-.planstrip h2{margin:0;font:800 11px var(--mono);letter-spacing:.26em;text-transform:uppercase;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.planstrip h2 span:last-child{color:var(--mut);letter-spacing:.08em}
-.plan{list-style:none;padding:0;margin:10px 0 0}.plan li{display:grid;grid-template-columns:110px 1fr;gap:28px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)}
-.plan li>div{min-width:0;overflow-wrap:anywhere}.plan b{font-size:24px;letter-spacing:-.03em}
-.plan time{font:800 24px var(--mono);color:var(--seal);letter-spacing:-.04em}.plan small{display:block;color:var(--mut);margin-top:3px;font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.state{font:800 10px var(--mono);letter-spacing:.12em;white-space:nowrap;color:var(--green);margin-left:10px}
-h2.sec{font:800 clamp(34px,4.5vw,54px)/1 var(--sans);letter-spacing:-.045em;margin:72px 0 14px}
-.sub{color:var(--mut);margin:0 0 22px;max-width:72ch}
-.card{display:grid;grid-template-columns:170px 1fr 170px;gap:36px;border-top:2px solid var(--ink);padding:34px 0 38px}
-.card.care{border-top-color:var(--line)}.card.skip{border-top-color:var(--line);color:#55534c}
-.score b{font:800 76px/.9 var(--sans);letter-spacing:-.055em;font-variant-numeric:tabular-nums}.score small{color:var(--mut);font:700 12px var(--mono)}
-.verdict{display:block;margin-top:12px;font:900 12px var(--mono);letter-spacing:.3em;color:var(--green)}
-.care .verdict{color:var(--amber)}.skip .verdict{color:var(--seal)}
-.bars{margin-top:24px;display:grid;gap:9px}.brow{display:grid;grid-template-columns:58px 1fr 24px;gap:8px;align-items:center;font:700 10px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
-.bar{display:block;height:3px;background:var(--line)}.bar i{display:block;height:100%;background:var(--ink);transition:width .7s cubic-bezier(.2,.7,.2,1)}
-.skip .bar i{background:var(--seal)}
-.card h3{margin:0 0 10px;font:800 30px/1.08 var(--sans);letter-spacing:-.035em;text-wrap:balance}.why{margin:0;color:#3d3d38;font-size:16px;max-width:62ch}.card .meta{margin:12px 0 0;font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase}
-.flags{margin:12px 0 0;padding:0;list-style:none;display:flex;gap:14px;flex-wrap:wrap}.flags li{color:var(--seal);font:800 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.next{margin:16px 0 0;font-size:16px}.next b{font:900 10px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--seal);margin-right:10px}
-.noproof{color:var(--seal);font-weight:800}.unc{margin:8px 0 0;color:var(--mut);font-size:13.5px;max-width:68ch}
-.packet{margin-top:16px;border-top:1px solid var(--line);font-size:13.5px}.packet summary{cursor:pointer;padding:12px 0;min-height:44px;font:900 10px var(--mono);letter-spacing:.18em;text-transform:uppercase}
-.packet summary:hover{color:var(--seal)}.packet ul{margin:4px 0;padding-left:17px}.packet li{margin:4px 0}
-.decide{display:flex;flex-direction:column;gap:8px;align-self:start}
-.decide label,.addform label,.sandbox label{font:800 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);display:grid;gap:4px}
-input,button,textarea,select{min-height:48px;font:inherit;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);padding:10px 2px;width:100%}
-input:focus,textarea:focus,select:focus{border-bottom-color:var(--seal);outline:none}
-button{cursor:pointer;font-weight:700;border:1.5px solid var(--ink);border-radius:999px;padding:10px 18px;transition:background .15s ease,color .15s ease}button:hover{background:var(--ink);color:var(--paper)}
-button.ok{background:var(--ink);color:var(--paper)}button.ok:hover{background:var(--seal);border-color:var(--seal)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:8px}
+.tick{color:var(--lamp)}
+.hero{padding:64px 0 48px;border-bottom:3px solid var(--lamp)}
+.eyebrow{font:900 11px var(--mono);letter-spacing:.34em;text-transform:uppercase;color:var(--lamp);margin:0 0 20px}
+.hero h1{margin:0;font:900 clamp(56px,10vw,124px)/.92 var(--sans);letter-spacing:-.045em;text-transform:uppercase}
+.hero-sub{margin:28px 0 0;font-size:18px;color:#cfc9ba;max-width:58ch}
+.sweep{margin-top:36px;max-width:640px}.sweep label{font:800 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.sweep-row{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap}
+input,button,textarea,select{min-height:52px;font:inherit;border:1.5px solid var(--line);border-radius:0;background:var(--panel);color:var(--ink);padding:10px 14px}
+.sweep-row input{flex:1;min-width:220px;font:700 18px var(--mono)}
+input:focus{border-color:var(--lamp);outline:none}
+button{cursor:pointer;font-weight:800;border:1.5px solid var(--ink);padding:10px 22px;background:transparent;color:var(--ink);transition:background .15s,color .15s}
+button:hover{background:var(--ink);color:var(--paper)}
+button.ok{background:var(--lamp);border-color:var(--lamp);color:#14171d}button.ok:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.mut{color:var(--mut);font-size:13px}.msg{border-left:3px solid var(--lamp);padding:6px 0 6px 16px;margin:24px 0 0;font-weight:600}
+.brief{padding:40px 0;border-bottom:1px solid var(--line)}
+.brief-head{font:900 11px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--lamp);margin:0 0 8px}
+.lede{font-size:17px;color:#cfc9ba;max-width:60ch}
+.touches{list-style:none;margin:0;padding:0}
+.touch{display:grid;grid-template-columns:110px 1fr;gap:28px;padding:28px 0;border-top:1px solid var(--line);align-items:start}
+.num{font:900 64px/.9 var(--sans);letter-spacing:-.05em;color:var(--lamp);font-variant-numeric:tabular-nums}
+.kind{font:800 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin:4px 0 8px}
+.touch h3{margin:0 0 8px;font:800 clamp(22px,3vw,32px)/1.1 var(--sans);letter-spacing:-.03em}
+.why{margin:0;color:#cfc9ba;font-size:16px;max-width:62ch}
+.sweater-row{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:center;margin-top:36px;background:var(--panel);padding:32px;border:1px solid var(--line)}
+.sweater svg{max-width:100%;height:auto;width:260px}
+.sweater-row h2{margin:0 0 10px;font:800 26px var(--sans);letter-spacing:-.03em}
+.sweater-row p{color:#cfc9ba}
 .panel{border-top:2px solid var(--ink);padding:30px 0 36px;margin-top:56px}
 .panel h2{margin:0 0 16px;font:800 26px var(--sans);letter-spacing:-.035em}
-.panel ul{margin:0;padding:0;list-style:none}.panel li{margin:0;padding:9px 0;border-top:1px solid var(--line)}
-.addform{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}.addform .wide{grid-column:1/-1}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:9px}.dot.on{background:var(--green)}.dot.off{background:var(--seal)}
-.inline{display:inline-flex;flex-wrap:wrap;gap:8px;vertical-align:middle;align-items:center}.inline input{width:150px;border-bottom:1.5px solid var(--line);min-height:44px}.inline button{width:auto;padding:6px 16px;min-height:44px}
-.sweater{display:inline-block;max-width:100%}.sweater svg{max-width:100%;height:auto;width:220px}
-footer{border-top:3px solid var(--ink);margin-top:64px;padding-top:20px;color:var(--mut);font-size:13px;display:flex;gap:26px;flex-wrap:wrap}
-.printurl{display:none}
-.sandbox form{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 24px}.sandbox .wide{grid-column:1/-1}
-.sandbox-out{margin-top:30px;background:var(--ink);color:var(--paper);padding:34px;display:flex;gap:28px;align-items:baseline;flex-wrap:wrap}
-.sandbox-out b{font:800 84px/.9 var(--sans);letter-spacing:-.055em}.sandbox-out .verdict{color:#ff8a76;margin-top:0}
-.sandbox-out p{margin:0;color:#cfcdc4;max-width:56ch}
-.live-note{margin-top:20px;border-left:3px solid var(--seal);padding:4px 0 4px 16px;font-size:13.5px;color:#3d3d38;max-width:76ch}
-.filters{display:flex;gap:22px;flex-wrap:wrap;margin:0 0 8px;align-items:center}
-.filters button{width:auto;min-height:44px;padding:6px 2px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;font:800 12px var(--mono);letter-spacing:.14em}
-.filters button:hover{color:var(--seal);background:transparent}
-.filters button[aria-pressed=true]{border-bottom-color:var(--seal);color:var(--seal)}
-.filters input{width:auto;flex:1;min-width:180px;min-height:44px}
-.card[hidden]{display:none}
+.panel ul{margin:0;padding:0;list-style:none}.panel li{padding:9px 0;border-top:1px solid var(--line)}
+.panel form{margin-top:14px}.sub{color:var(--mut);max-width:72ch}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:9px}.dot.on{background:var(--green)}.dot.off{background:var(--lamp)}
+.inline{display:inline-flex;gap:8px;align-items:center}.inline input{min-height:44px;width:150px}.inline button{min-height:44px;padding:6px 16px}
+footer{border-top:3px solid var(--lamp);margin-top:64px;padding-top:20px;color:var(--mut);font-size:13px;display:flex;gap:26px;flex-wrap:wrap}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.decision{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}.card{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
-.msg{animation:rise .35s ease both}.tick{font:800 13px var(--mono);color:var(--seal)}
-@media(max-width:900px){.grid{grid-template-columns:1fr}.card{grid-template-columns:130px 1fr;gap:26px}.decide{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.decide button{width:auto;flex:1}.sandbox form{grid-template-columns:1fr 1fr}.decision{grid-template-columns:1fr}.hero-verdict{text-align:left}}
-@media(max-width:560px){main{padding:0 18px 64px}.topbar-in{padding:12px 18px}.addform,.sandbox form{grid-template-columns:1fr}.card{grid-template-columns:1fr;padding:26px 0}.score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.score b{font-size:58px}.verdict{margin-top:0}.bars{flex:1;min-width:170px;margin-top:0}.topbar{position:static}.topbar nav{order:3;width:100%;margin-left:0}.plan li{grid-template-columns:82px 1fr;gap:16px}.plan time{font-size:19px}.plan b{font-size:20px}section[id],h2[id]{scroll-margin-top:16px}}
+.hero{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}.touch{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+@media(max-width:760px){.touch{grid-template-columns:64px 1fr;gap:16px}.num{font-size:40px}.sweater-row{grid-template-columns:1fr}.topbar{position:static}.topbar nav{order:3;width:100%;margin-left:0}}
+@media(max-width:560px){main{padding:0 18px 64px}.topbar-in{padding:12px 18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-@media print{.topbar,.decide,.addform,.inline,.filters,.sandbox{display:none}main{padding:0}.printurl{display:inline;font-size:11px;word-break:break-all}.card{break-inside:avoid}.bar i{width:var(--w)!important}}
+@media print{.topbar,.sweep,button{display:none}body{background:#fff;color:#000}}
 """
 
 def breakdown(c, w, now=None):
@@ -909,7 +878,7 @@ def plan_ics(s, now=None):
 def evidence_report(s, now=None):
     """Judge-checkable claims in one curl. Honest false where unproven."""
     now=now or datetime.now(timezone.utc); conn=connectors(); ranked,blocks=plan(s,now)
-    return {"agent":"Warrant","generated_at":now.isoformat(),"live_on_sprite":False,"live_on_sprite_note":"not self-provable from inside; judge checks sprites.app URL + connector proof together",
+    return {"agent":"Second Shift","generated_at":now.isoformat(),"live_on_sprite":False,"live_on_sprite_note":"not self-provable from inside; judge checks sprites.app URL + connector proof together",
       "claims":[
         {"claim":"runs on Fly Sprite","proven":False,"evidence":"cannot self-prove; public sprites.app URL is the proof, connector alone is not"},
         {"claim":"uses >=1 Sprites connector, key off Sprite","proven":any(c.get("live") for c in conn),"evidence":conn},
@@ -958,166 +927,193 @@ def agent_brief_panel(s):
             "<p class=sub>Recomputed on every read by deterministic rules — not AI, no model call. "
             "It recommends; only the owner approves, sends, or pays.</p><ul>" + "".join(rows) + "</ul></section>")
 
-def page(s, msg="", owner=False):
-    can_mutate = LOCAL_DEMO or owner  # visitor unauth: read-only, unlock is the only mutation-adjacent form
-    ranked, blocks = plan(s); conn = connectors(); e = html.escape
-    now_local = datetime.now(timezone(timedelta(hours=7)))
-    def card(rc):
-        (sc, why), c = rc
-        bd = breakdown(c, s["weights"])
-        tone = "do" if sc >= 65 else "care" if sc >= 40 else "skip"
-        proof = f"<a href=\"{e(c['evidence'],quote=True)}\" rel=noopener>evidence ↗</a><span class=printurl> ({e(c['evidence'])})</span>" if c['evidence'].startswith('https://') else "<span class=noproof>no proof</span>"
-        bars = "".join(
-            f"<div class=brow>{name}<span class=bar role=img aria-label='{name} {val:g} of {maxv}'><i style='--w:{min(100,round(val/maxv*100))}%;width:{min(100,round(val/maxv*100))}%'></i></span>{val:g}</div>"
-            for name, val, maxv in (("urgency",bd["urgency"],30),("prize",bd["prize"],30),("effort",bd["efficiency"],20),("evidence",bd["evidence"],20)))
-        flags = "".join(f"<li>{e(f)}</li>" for f in _flags(c))
-        pk = proof_packet(s, c); vt = pk["verdict"]
-        unc = "".join(f"<li>{e(u)}</li>" for u in pk["uncertainty"])
-        packet = f"""<details class=packet><summary>Evidence record — evidence, uncertainty, gate, audit</summary>
-        <ul><li>Evidence: {proof} · link form {'valid' if pk['evidence']['form_valid'] else 'invalid'} · content verified: <b>{'yes — ' + e(str((pk['evidence']['receipt'] or {}).get('title') or 'receipt stored')) if pk['evidence']['content_verified'] else 'no (8/20 until owner Verify)'}</b></li>
-        <li>Approval gate: {'local-demo bypass ON (loopback only)' if LOCAL_DEMO else 'owner token required'}; Approve marks approved, plan entry only if eligible. Separate Publish action can file a GitHub issue.</li>
-        <li>Audit: hash chain {'intact' if pk['audit']['chain_valid'] else 'BROKEN'} · {pk['audit']['events_for_task']} event(s) for this task</li></ul>
-        <p class=unc><b>Uncertainty, stated plainly</b></p><ul>{unc}</ul></details>"""
-        decide_form = f"""<form method=post action=/decide class=decide><input type=hidden name=id value="{e(c['id'],quote=True)}">
-        {'' if float(c.get('cost',0))>0 or c['status']=='approved' else f'<button class=ok name=d value=approve aria-label="Approve {e(c["title"],quote=True)}">Approve</button>'}{f'<button class=ok name=d value=done aria-label="Mark done {e(c["title"],quote=True)}">Done</button>' if c['status']=='approved' else ''}<button name=d value=skip aria-label="Skip {e(c['title'],quote=True)}">Skip</button>{f'<button formaction=/sync-decision>Sync to GitHub</button>' if c['id'].startswith('gh-') else ''}{f'<button formaction=/verify-evidence aria-label="Verify evidence content for {e(c["title"],quote=True)}">Verify evidence</button>' if c['evidence'].startswith('https://') else ''}</form>""" if can_mutate else ""
-        return f"""<article class="card {tone}" data-verdict="{bd['verdict']}" data-title="{e(c['title'].lower(),quote=True)}" aria-label="{e(c['title'],quote=True)} scored {sc} of 100">
-        <div class=score><b>{sc}</b><small>/100</small><br><span class=verdict>{vt['symbol']} {bd['verdict']}<span class=sr-only> — {e(vt['label'])}</span></span><div class=bars>{bars}</div></div>
-        <div><h3>{e(c['title'])}</h3><p class=why>{e(why)}</p>
-        <p class=meta>Deadline {e(c['deadline'][:16].replace('T',' '))} {e(c['deadline'][19:])} · <b>{e(_countdown(c))}</b> · status {e(c['status'])} · {proof}</p>
-        {f'<ul class=flags>{flags}</ul>' if flags else ''}
-        <p class=next><b>Next</b> {e(_next(c, sc))}</p><p class=unc><b>Uncertainty:</b> {e(pk['uncertainty'][0])}</p><p class=unc><b>Recall:</b> {e(pk['recall']['text'])}</p>{packet}</div>
-        {decide_form}</article>"""
-    cards = "".join(card(rc) for rc in ranked) or "<p>Nothing scored yet. Add a commitment below.</p>"
-    states = {p["id"]: p["state"] for p in plan_states(s)}
-    bl = "".join(f"<li><time>{b['start']}</time><div><b>{e(b['title'])}</b> <span class=state>{states.get(b['id'],_token('queued'))['symbol']} {e(states.get(b['id'],_token('queued'))['label'])}</span><small>{b['mins']} min · score {b['score']} · deadline {e(b['deadline'][:10])}</small></div></li>" for b in blocks)
-    state_rows = "".join(f"<li><span class=state>{p['state']['symbol']} {e(p['state']['label'])}</span> {e(p['title'])} <small>score {p['score']}</small></li>" for p in plan_states(s))
-    cn = "".join(f"<li><span class='dot {'on' if c['live'] else 'off'}' aria-hidden=true></span><b>{e(c['connector'])}</b> {e(c['match'])}{' · LIVE '+str(c.get('status'))+' as '+e(c.get('proof','')) if c['live'] else ' · '+e(c.get('next_step',''))}</li>" for c in conn)
-    decided = "".join(f"<li>{e(c['title'])} <em>{e(c['status'])}</em>{f' <form method=post action=/decide class=inline><input type=hidden name=id value=\"{e(c['id'],quote=True)}\"><button name=d value=reopen>Reopen</button></form>' if can_mutate else ''}</li>" for c in s['commitments'] if c['status']!='open') or "<li>None yet.</li>"
-    mem = "".join(f"<li><time>{e(a['ts'][:16].replace('T',' '))}</time> {e(a['event'])}</li>" for a in s['audit'][-8:][::-1]) or "<li>Nothing yet. Approve or Skip, restart me: I remember.</li>"
-    gas_n = sum(1 for (sc,_),_c in ranked if sc >= 65)
-    trap_n = sum(1 for c in s['commitments'] if float(c.get('cost',0)) > 0)
-    live = any(c['live'] for c in conn)
-    nxt = next((((sc, c) for (sc, _), c in ranked if c['status'] == 'open' and sc >= 40)), None)
-    first = blocks[0] if blocks else None
-    if can_mutate:
-        add_section = f"""<section class=panel aria-label='add and decided'><h2>Add a commitment</h2>
-<form method=post action=/add class=addform>
-<label class=wide>Title<input name=title required maxlength=120 placeholder='What is due?'></label>
-<label class=wide>Deadline with timezone<input name=deadline required placeholder='2027-01-01T14:00:00+07:00'></label>
-<label>Prize USD<input name=prize type=number min=0 placeholder='0'></label>
-<label>Effort hours<input name=effort_h type=number min=0.25 step=0.25 placeholder='1'></label>
-<label>Cost USD<input name=cost type=number min=0 placeholder='0 — any cost auto-SKIPs'></label>
-<label>Evidence https URL<input name=evidence placeholder='https://…'></label>
-<button class='ok wide'>Add to queue</button></form>
-<form method=post action=/import-ics class=addform style='margin-top:14px'><label class=wide>Import calendar (.ics paste)<textarea name=ics rows=3 maxlength=15000 placeholder='BEGIN:VCALENDAR…'></textarea></label><button class=wide>Import events</button></form>
-<h2 style='margin-top:26px'>Decided</h2><ul>{decided}</ul></section>"""
-        connector_actions = """<h2 style='margin-top:26px'>Connector does core work</h2>
-<form method=post action=/import-github class=addform><button class=wide>Import my assigned GitHub issues</button></form>
-<form method=post action=/publish class=addform style='margin-top:10px'><button class=wide>File today’s plan as GitHub issue</button></form>"""
+# --- Second Shift: night-shift GitHub agent -------------------------------
+# While you sleep, the shift sweeps your public GitHub through the Sprites
+# connector (key stays off the Sprite) and leaves a morning brief: the
+# three things worth touching today, plus a sweater knitted from the work.
+SHIFT_CACHE = {}
+def valid_github_user(u):
+    return bool(re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?", str(u or "")))
+
+def _age_days(iso, now):
+    try: return max(0.0,(now-datetime.fromisoformat(str(iso).replace("Z","+00:00"))).total_seconds()/86400)
+    except Exception: return 0.0
+
+def morning_brief(user, repos, issues, prs, now=None):
+    """Pure brief builder (mock-testable). Picks 3 touches: PRs waiting on
+    you first (oldest first), then stale assigned issues, then repos you
+    pushed to recently with open work. Deterministic, no model."""
+    now = now or datetime.now(timezone.utc)
+    touches = []
+    for pr in sorted([p for p in prs if isinstance(p,dict)], key=lambda p: str(p.get("updated_at",""))):
+        repo = str((pr.get("repository_url") or "").rsplit("/repos/",1)[-1])
+        age = _age_days(pr.get("updated_at"), now)
+        touches.append({"kind":"review","title":str(pr.get("title",""))[:120],
+            "where":repo,"url":str(pr.get("html_url","")),"age_days":round(age,1),
+            "why":f"Waiting on you {age:.0f}d. Review it or close the loop."})
+    for it in sorted([i for i in issues if isinstance(i,dict) and "pull_request" not in i],
+                     key=lambda i: str(i.get("updated_at",""))):
+        repo = str((it.get("repository_url") or "").rsplit("/repos/",1)[-1])
+        age = _age_days(it.get("updated_at"), now)
+        touches.append({"kind":"issue","title":str(it.get("title",""))[:120],
+            "where":repo,"url":str(it.get("html_url","")),"age_days":round(age,1),
+            "why":f"Assigned, untouched {age:.0f}d. One comment restarts it."})
+    for r in sorted([r for r in repos if isinstance(r,dict) and not r.get("fork")],
+                    key=lambda r: str(r.get("pushed_at","")), reverse=True):
+        if int(r.get("open_issues_count") or 0) <= 0: continue
+        touches.append({"kind":"repo","title":str(r.get("name",""))[:120],
+            "where":str(r.get("full_name","")),"url":str(r.get("html_url","")),
+            "age_days":round(_age_days(r.get("pushed_at"),now),1),
+            "why":f"{r.get('open_issues_count')} open issue(s) where you last pushed. Triage one."})
+    seen, top = set(), []
+    for t in touches:
+        if t["url"] in seen or not t["url"].startswith("https://github.com/"): continue
+        seen.add(t["url"]); top.append(t)
+        if len(top) == 3: break
+    activity = {"repos":len(repos),"open_issues":len(issues),"prs_waiting":len(prs),
+                "stars":sum(int(r.get("stargazers_count") or 0) for r in repos if isinstance(r,dict))}
+    seed = user + json.dumps(activity, sort_keys=True) + "".join(t["url"] for t in top)
+    return {"agent":"Second Shift","user":user,"generated_at":now.isoformat(),
+            "method":"deterministic sweep via Sprites connector; not AI, no model call",
+            "touch_today":top,"activity":activity,"sweater_seed":hashlib.sha256(seed.encode()).hexdigest()[:16],
+            "quiet":len(top)==0}
+
+def fetch_shift(user, transport=None):
+    """Sweep public GitHub for `user` through the connector gateway.
+    Cached 300s. Honest error outside a Sprite."""
+    if not valid_github_user(user): return {"ok":False,"error":"invalid GitHub username"}
+    hit = SHIFT_CACHE.get(user.lower())
+    if hit and time.time()-hit[0] < 300 and transport is None: return hit[1]
+    if transport is None:
+        base = gateway_base()
+        if not base: return {"ok":False,"error":"github connector not live; run inside Sprite with proofelf-* allowed"}
+        transport = _gh_transport(base)
+    try:
+        _, repos = transport("GET", f"/users/{user}/repos?sort=pushed&per_page=30")
+        _, iss = transport("GET", f"/search/issues?q=assignee:{user}+state:open&per_page=20")
+        _, prs = transport("GET", f"/search/issues?q=review-requested:{user}+state:open+type:pr&per_page=20")
+    except Exception as e:
+        return {"ok":False,"error":"github sweep failed","detail":type(e).__name__}
+    repos = repos if isinstance(repos,list) else []
+    issues = iss.get("items",[]) if isinstance(iss,dict) else []
+    pr_items = prs.get("items",[]) if isinstance(prs,dict) else []
+    brief = morning_brief(user, repos, issues, pr_items)
+    out = {"ok":True,"brief":brief}
+    if transport is not None: SHIFT_CACHE[user.lower()] = (time.time(), out)
+    return out
+
+def file_brief_issue(s, brief, transport=None):
+    """Owner mode: file today's morning brief as one issue in the
+    warrant-hackmas repo through the connector. Idempotent by title."""
+    repo = os.environ.get("PROOFELF_GITHUB_REPO","apexnexora-ship-it/warrant-hackmas")
+    if not re.fullmatch(r"[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*/[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*",repo):
+        return {"ok":False,"error":"bad repo"}
+    if transport is None:
+        c = connector("github")
+        if not c.get("live"): return {"ok":False,"error":"github connector not live","connector":c}
+        base = gateway_base()
+        if not base: return {"ok":False,"error":"gateway rejected"}
+        transport = _gh_transport(base)
+    today = datetime.now(timezone(timedelta(hours=7))).date().isoformat()
+    title = f"Second Shift morning brief {today} for @{brief['user']}"
+    lines = [f"Night shift swept @{brief['user']} through the Sprites connector. Touch today:"]
+    lines += [f"{i+1}. [{t['kind']}] {t['title']} — {t['where']} — {t['why']} {t['url']}"
+              for i,t in enumerate(brief["touch_today"])] or ["Nothing waiting. Quiet night."]
+    lines.append(f"Activity: {brief['activity']} · sweater seed {brief['sweater_seed']}")
+    body = "\n".join(lines)
+    _, existing = transport("GET", f"/repos/{repo}/issues?state=all&per_page=100")
+    num = None
+    if isinstance(existing,list):
+        for it in existing:
+            if isinstance(it,dict) and it.get("title")==title and isinstance(it.get("number"),int) and "pull_request" not in it:
+                num = it["number"]; break
+    if num is not None:
+        _, issue = transport("PATCH", f"/repos/{repo}/issues/{num}", {"body":body,"state":"open"}); action="updated"
     else:
-        add_section = f"""<section class=panel aria-label='read-only demo and decided'><h2>Read-only demo</h2>
-<p class=sub>Mutation controls are hidden for visitors. Unlock as owner at the top of the page to decide, add, import or publish.</p>
-<h2 style='margin-top:26px'>Decided</h2><ul>{decided}</ul></section>"""
-        connector_actions = "<p class=sub>Connector import and publish actions are owner-only and hidden in this read-only demo.</p>"
-    head = f"""<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>
-<meta name=description content='Warrant ranks your commitments by deadline, prize, effort and checked evidence, and refuses paid-entry traps. Evidence before hours.'>
-<link rel=icon href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M28.5%204.1%20Q32%202%2035.5%204.1%20Q38.9%206.1%2043%206.1%20Q47%206%2049%209.5%20Q51%2013%2054.5%2015%20Q58%2017%2057.9%2021%20Q57.9%2025.1%2059.9%2028.5%20Q62%2032%2059.9%2035.5%20Q57.9%2038.9%2057.9%2043%20Q58%2047%2054.5%2049%20Q51%2051%2049%2054.5%20Q47%2058%2043%2057.9%20Q38.9%2057.9%2035.5%2059.9%20Q32%2062%2028.5%2059.9%20Q25.1%2057.9%2021%2057.9%20Q17%2058%2015%2054.5%20Q13%2051%209.5%2049%20Q6%2047%206.1%2043%20Q6.1%2038.9%204.1%2035.5%20Q2%2032%204.1%2028.5%20Q6.1%2025.1%206.1%2021%20Q6%2017%209.5%2015%20Q13%2013%2015%209.5%20Q17%206%2021%206.1%20Q25.1%206.1%2028.5%204.1Z%22%20fill%3D%22%23b3351c%22%2F%3E%3Cpath%20d%3D%22M20%2033l8.5%209L45%2022%22%20fill%3D%22none%22%20stroke%3D%22%23f3ead8%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
-<title>Warrant — evidence before hours</title><style>"""
-    body = f"""</style><noscript><style>.filters{{display:none}}</style></noscript><a class=skiplink href=#main>Skip to plan</a>
-<header class=topbar><div class=topbar-in>{LOGO}<div class=wordmark>Warrant<small>evidence before hours</small></div>
-<nav><a href=#plan>Plan</a><a href=#queue>Queue</a><a href=#memory>Memory</a></nav>{'' if can_mutate else '<form method=post action=/unlock class=inline><input type=password name=token placeholder="owner token" autocomplete=off aria-label="owner token to unlock"><button>Unlock</button></form>'}
+        _, issue = transport("POST", f"/repos/{repo}/issues", {"title":title,"body":body})
+        num = issue.get("number") if isinstance(issue,dict) else None; action="created"
+    readback = None
+    if isinstance(num,int):
+        try:
+            _, got = transport("GET", f"/repos/{repo}/issues/{num}")
+            readback = {"number":got.get("number"),"title_matches":got.get("title")==title,"body_matches":got.get("body")==body}
+        except Exception as e: readback = {"error":type(e).__name__}
+    ok = bool(readback and readback.get("title_matches") and readback.get("body_matches"))
+    audit(s, f"filed morning brief {'verified' if ok else 'unverified'} {num}"); save(s)
+    return {"ok":ok,"action":action,"issue":issue.get("html_url") if isinstance(issue,dict) else None,"readback":readback}
+
+
+def page(s, msg="", owner=False, shift=None, shift_user=""):
+    can_mutate = LOCAL_DEMO or owner
+    conn = connectors(); e = html.escape
+    now_local = datetime.now(timezone(timedelta(hours=7)))
+    live = any(c['live'] for c in conn)
+    cn = "".join(f"<li><span class='dot {'on' if c['live'] else 'off'}' aria-hidden=true></span><b>{e(c['connector'])}</b> {e(c['match'])}{' · LIVE '+str(c.get('status'))+' as '+e(c.get('proof','')) if c['live'] else ' · '+e(c.get('next_step',''))}</li>" for c in conn)
+    if shift and shift.get("ok"):
+        b = shift["brief"]
+        rows = "".join(
+            f"<li class=touch><span class=num>0{i+1}</span><div><p class=kind>{e(t['kind'])} · {e(t['where'])} · {t['age_days']}d</p>"
+            f"<h3><a href=\"{e(t['url'],quote=True)}\" rel=noopener>{e(t['title'])}</a></h3><p class=why>{e(t['why'])}</p></div></li>"
+            for i,t in enumerate(b["touch_today"])) or "<li class=touch><div><h3>Quiet night.</h3><p class=why>Nothing waiting on you. The shift found no open reviews, assigned issues, or stale repos.</p></div></li>"
+        brief_html = f"""<section class=brief aria-label='morning brief'>
+<p class=brief-head>Morning brief · @{e(b['user'])} · {b['activity']['repos']} repos swept · {b['activity']['prs_waiting']} PRs waiting · {b['activity']['open_issues']} issues assigned</p>
+<ol class=touches>{rows}</ol>
+<div class=sweater-row><div class=sweater>{sweater(b['sweater_seed'])}</div>
+<div><h2>Knitted from the night's work</h2><p>Fair-isle pattern seeded by your activity — repos, stars, waiting PRs. Same night, same sweater. Seed <code>{e(b['sweater_seed'])}</code>.</p>
+{('<form method=post action=/file-brief><input type=hidden name=user value="'+e(b['user'],quote=True)+'"><button class=ok>File this brief as a GitHub issue</button></form>') if can_mutate else '<p class=mut>Owner can file this brief as an issue through the connector.</p>'}
+</div></div></section>"""
+    elif shift and not shift.get("ok"):
+        brief_html = f"<section class=brief><p class=msg role=status>Shift could not sweep: {e(str(shift.get('error','')))}. Outside a Sprite the connector honestly reads unavailable-local.</p></section>"
+    else:
+        brief_html = """<section class=brief><p class=brief-head>No sweep yet tonight</p>
+<p class=lede>Enter a public GitHub username. The shift sweeps repos, assigned issues, and PRs waiting on review — through the Sprites connector, key off the Sprite — and leaves three things worth touching today.</p></section>"""
+    owner_html = ""
+    if can_mutate:
+        ranked, blocks = plan(s)
+        bl = "".join(f"<li>{b['start']} · {e(b['title'])} · score {b['score']}</li>" for b in blocks) or "<li>Nothing in plan.</li>"
+        owner_html = f"""<section class=panel aria-label='owner desk'><h2>Owner desk</h2>
+<p class=sub>Import assigned issues, file the plan, verify evidence. Visitor view stays read-only; private items hidden.</p>
+<ul>{bl}</ul>
+<form method=post action=/import-github><button>Import my assigned GitHub issues</button></form>
+<form method=post action=/publish><button>File today’s plan as GitHub issue</button></form></section>"""
+    head = """<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>
+<meta name=description content='Second Shift: a night-shift agent on a Fly Sprite that sweeps your GitHub through a Sprites connector and leaves a morning brief.'>
+<link rel=icon href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%2314171d%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2222%22%20r%3D%2211%22%20fill%3D%22%23f2b33d%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2246%22%20width%3D%2240%22%20height%3D%225%22%20fill%3D%22%23e8e4d8%22%2F%3E%3C%2Fsvg%3E">
+<title>Second Shift — the night shift for your GitHub</title><style>"""
+    body = f"""</style><a class=skiplink href=#main>Skip to brief</a>
+<header class=topbar><div class=topbar-in><div class=wordmark>SECOND&nbsp;SHIFT<small>night crew · est. tonight</small></div>
+<nav><a href=#brief>Brief</a><a href=#connector>Connector</a><a href=#memory>Log</a></nav>
+{'' if can_mutate else '<form method=post action=/unlock class=inline><input type=password name=token placeholder="owner token" autocomplete=off aria-label="owner token to unlock"><button>Unlock</button></form>'}
 <span class=badge>{'connector LIVE' if live else 'local demo · not LIVE yet'}</span></div></header>
 <main id=main tabindex=-1>
-<p class=dateline>Fly.io Hack-mas · {now_local.strftime('%a %d %b %Y')} WIB · demo seed labelled; private items hidden from visitors{' · read-only demo' if not can_mutate else ''}</p>
-{'' if can_mutate else '<p class=msg role=note>Read-only demo — inspect the labelled seed, plan and evidence records. Unlock as owner at the top of the page to decide, add, import or publish.</p>'}
-<section class=decision>
-<div><h1>{'Do: ' + e(first['title']) if first else 'Nothing worth doing today.'}</h1>
-<p class=decision-sub>{f"Next decision: <a href=#queue>{e(nxt[1]['title'])}</a> · {nxt[0]}/100 · {e(_countdown(nxt[1]))} · {e(_next(nxt[1], nxt[0]))}" if nxt else ('In plan. Nothing else waiting on a decision.' if first else 'Queue clear. Nothing waiting on you.')}</p>
-</div>{f'<div class=hero-verdict aria-label="top score {ranked[0][0][0]} of 100, verdict {breakdown(ranked[0][1], s["weights"])["verdict"]}"><b>{ranked[0][0][0]}</b><span>{breakdown(ranked[0][1], s["weights"])["verdict"]}</span><small>evidence-checked score / 100</small></div>' if ranked else ''}
+<p class=dateline>Fly.io Hack-mas · {now_local.strftime('%a %d %b %Y')} · shift clock <span class=tick id=tick>{now_local.strftime('%H:%M')}</span> WIB{' · read-only demo' if not can_mutate else ''}</p>
+<section class=hero>
+<p class=eyebrow>While you sleep</p>
+<h1>We work<br>the night<br>shift.</h1>
+<p class=hero-sub>Second Shift lives on a Fly Sprite. It sweeps your public GitHub through a Sprites connector — the key never enters the Sprite — and leaves a morning brief: three things worth touching today, and a sweater knitted from the work.</p>
+<form method=get action=/ class=sweep id=brief>
+<label for=user>GitHub username</label>
+<div class=sweep-row><input id=user name=user value="{e(shift_user,quote=True)}" placeholder='octocat' maxlength=39 autocomplete=off required>
+<button class=ok>Start the sweep</button></div>
+<p class=mut>Public data only. Nothing is sent, saved, or mutated for visitors.</p></form>
 </section>
 {f'<p class=msg role=status>{e(msg)}</p>' if msg else ''}
-<section class=planstrip id=plan><h2><span>{'Tomorrow’s plan · from 09:00' if (now_local.hour,now_local.minute)>=(16,30) else 'Today’s plan'}</span><span>{len(blocks)} block(s) · evidence-checked first</span></h2>
-<ul class=plan>{bl or '<li>Nothing worth doing. Rest.</li>'}</ul></section>
-{agent_brief_panel(s)}
-
-<h2 class=sec id=queue>The ledger</h2>
-<div class=filters role=group aria-label='filter queue'><button type=button data-filter=ALL aria-pressed=true>All</button><button type=button data-filter=DO aria-pressed=false>✓ DO</button><button type=button data-filter=CHECK aria-pressed=false>! CHECK</button><button type=button data-filter=SKIP aria-pressed=false>× SKIP</button><input id=q type=search placeholder='Search queue…' aria-label='search queue'></div>
-<p id=fcount role=status aria-live=polite>{len(ranked)} of {len(ranked)} shown</p><p class=sub>Ranked by urgency, prize, effort, and evidence. A link alone earns 8 of 20 evidence points; verified content earns the rest. Uncertainty is printed, not buried.</p>
-{cards}
-<p class=lede style='margin:18px 0 0'>Warrant ranks commitments by deadline, prize, effort and checked evidence. Anything that asks you to pay to enter is refused. Approving queues work; it never sends, submits or pays.</p>
-<p class=meta>{sum(1 for c in s['commitments'] if c['status']=='open')} open · {trap_n} trap{'' if trap_n==1 else 's'} blocked · {len(s['audit'])} audit events · connector {'LIVE' if live else 'local, not LIVE'} · Hack-mas safe deadline <span class=tick id=tick data-deadline='2027-01-01T14:00:00+07:00'>{e(_countdown({'deadline':'2027-01-01T14:00:00+07:00'}))}</span> · <a href=/api/plan.ics>export plan .ics</a></p>
-
-
-<section class='panel sandbox' id=sandbox aria-label='try your own commitment'><h2>Put your own on trial</h2>
-<p class=sub>Runs entirely in your browser. Nothing is sent, saved, or mutated on the server — no token needed.</p>
-<form id=sandbox-form>
-<label class=wide>Title<input id=sb-title maxlength=120 placeholder='e.g. Ship the grant application'></label>
-<label>Days to deadline<input id=sb-days type=number min=0 step=0.5 value=5></label>
-<label>Prize USD<input id=sb-prize type=number min=0 value=2500></label>
-<label>Effort hours<input id=sb-effort type=number min=0.25 step=0.25 value=6></label>
-<label>Cost USD<input id=sb-cost type=number min=0 value=0></label>
-<label>Evidence<select id=sb-evidence><option value=0>none</option><option value=8 selected>link only (8/20)</option><option value=20>content verified (20/20)</option></select></label>
-<label>Weights<select id=sb-weights><option value=balanced selected>balanced</option><option value=urgency>deadline-first</option><option value=prize>prize-first</option></select></label>
-</form>
-<div class=sandbox-out role=status aria-live=polite><b id=sb-score>–</b><span class=verdict id=sb-verdict>CHECK</span><p id=sb-why>Adjust the fields — the score updates live, same rules as the queue above.</p></div>
-<p class=live-note><b>About <code>live_on_sprite</code>:</b> <code>/api/evidence</code> reports <code>live_on_sprite: false</code> by design. The app cannot prove from inside that it runs on a Sprite, so it refuses to self-certify. The proof is external and checkable: this public <code>sprites.app</code> URL plus the GitHub connector returning LIVE 200 from inside the Sprite, shown above.</p>
-</section>
-<div class=grid>{add_section}
-<section class=panel aria-label='connectors'><h2>Sprites connectors</h2>
-<p class=sub>The key never enters the Sprite. Status is a read-only check, cached 300s. Outside a Sprite this honestly reads unavailable-local.</p><ul>{cn}</ul>
-{connector_actions}</section></div>
-<div class=grid><section class=panel id=memory aria-label='memory'><h2>Memory</h2>
-<p>{len(s['audit'])} audited events shown · hash chain <b>{'intact' if verify_audit(s) else 'BROKEN'}</b>{' · seed-only view, private events withheld' if s.get('audit_view') else ''}<br>Decision weights — urgency {s['weights']['urgency']}, prize {s['weights']['prize']}, efficiency {s['weights']['efficiency']}</p><ul>{mem}</ul></section>
-<section class=panel aria-label='sweater'><h2>Ugliest Sweater mode</h2>
-<div class=sweater>{sweater(str(len(s['audit']))+json.dumps(s['weights'],sort_keys=True))}</div>
-<p class=lede style='font-size:14px'>Knitted deterministically from memory + weights. Same state, same sweater.</p></section></div>
-<footer><span>Warrant · Hack-mas 2026</span><a href=/api/brief>/api/brief</a><a href=/health>/health</a><span>Evidence before hours.</span></footer>
+{brief_html}
+{owner_html}
+<section class=panel id=connector aria-label='connectors'><h2>The connector does the work</h2>
+<p class=sub>Every sweep calls GitHub through the Sprites gateway. Status is a read-only check, cached 300s. Outside a Sprite this honestly reads unavailable-local. <code>live_on_sprite: false</code> in /api/evidence by design — the app refuses to self-certify; proof is this public sprites.app URL plus connector LIVE 200.</p>
+<ul>{cn}</ul></section>
+<section class=panel id=memory aria-label='shift log'><h2>Shift log</h2>
+<p>{len(s['audit'])} audited events · hash chain <b>{'intact' if verify_audit(s) else 'BROKEN'}</b>{' · seed-only view, private events withheld' if s.get('audit_view') else ''}</p>
+<ul>{''.join(f"<li><time>{e(a['ts'][:16].replace('T',' '))}</time> {e(a['event'])}</li>" for a in s['audit'][-8:][::-1]) or '<li>Quiet so far.</li>'}</ul></section>
+<footer><span>Second Shift · Hack-mas 2026</span><a href=/api/brief>/api/brief</a><a href=/api/evidence>/api/evidence</a><a href=/health>/health</a><span>Clock out. We clock in.</span></footer>
 </main><script src=/app.js defer></script></html>"""
     return head + CSS + body
 
 
-
 APP_JS = r"""
-document.documentElement.classList.add('js');
-// live countdown
 const tick=document.getElementById('tick');
-if(tick){ const dl=new Date(tick.dataset.deadline); const f=()=>{let s=Math.max(0,(dl-Date.now())/1000|0);
-  const d=s/86400|0, h=s/3600%24|0;
-  tick.textContent = dl<Date.now() ? 'overdue' : d ? d+'d '+String(h).padStart(2,'0')+'h left' : h+'h left';}; f(); setInterval(f,30000); }
-// filter + search queue
-const cards=[...document.querySelectorAll('.card')]; let filter='ALL';
-function apply(){ const q=(document.getElementById('q').value||'').toLowerCase();
-  let n=0; cards.forEach(c=>{c.hidden = !((filter==='ALL'||c.dataset.verdict===filter) && c.dataset.title.includes(q)); if(!c.hidden)n++;}); document.getElementById('fcount').textContent=n+' of '+cards.length+' shown'; }
-document.querySelectorAll('[data-filter]').forEach(b=> b.onclick=()=>{ filter=b.dataset.filter;
-  document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); apply(); });
-const q=document.getElementById('q'); if(q) q.oninput=apply;
-
-// visitor sandbox: client-side only, mirrors score() rules, no server mutation
-const sb=id=>document.getElementById(id);
-function sbScore(){
-  const days=parseFloat(sb('sb-days').value), prize=Math.max(0,parseFloat(sb('sb-prize').value)||0),
-        effort=Math.max(0.25,parseFloat(sb('sb-effort').value)||1), cost=Math.max(0,parseFloat(sb('sb-cost').value)||0),
-        ev=parseInt(sb('sb-evidence').value,10), mode=sb('sb-weights').value;
-  const w=mode==='urgency'?[2,1,1]:mode==='prize'?[1,2,1]:[1,1,1];
-  let total,why;
-  if(cost>0){ total=5; why='SKIP: deposit/paid entry (hard rule). Any cost to enter is refused, whatever the prize.'; }
-  else if(!(days>=0)){ total=0; why='SKIP: deadline passed.'; }
-  else{
-    const urg=days<=7?30:days<=14?24:days<=60?14:6;
-    const prz=prize>=10000?30:prize>=1000?24:prize>=100?16:prize>0?6:0;
-    const eff=prize>0?Math.min(20,prize/effort/50):(effort<=2?10:effort<=8?5:2);
-    total=Math.min(100,Math.round((urg*w[0]+prz*w[1]+eff*w[2])/(w[0]+w[1]+w[2])*3+ev));
-    const raw=total; if(ev<20) total=Math.min(total,64);
-    why='urgency '+urg+' + prize '+prz+' + efficiency '+eff.toFixed(1)+' + evidence '+ev+(raw>total?' = '+raw+', capped at 64 until evidence content is verified':'')+' (deadline in '+days+'d)';
-  }
-  const verdict=total>=65?'DO':total>=40?'CHECK':'SKIP';
-  sb('sb-score').textContent=total;
-  const v=sb('sb-verdict'); v.textContent=verdict;
-  v.style.background=verdict==='DO'?'var(--green)':verdict==='CHECK'?'var(--amber)':'var(--seal)';
-  const t=sb('sb-title').value.trim();
-  sb('sb-why').textContent=(t?t+': ':'')+why;
-}
-if(sb('sandbox-form')){ document.querySelectorAll('#sandbox-form input,#sandbox-form select').forEach(el=>el.addEventListener('input',sbScore)); sbScore(); }
+if(tick){const f=()=>{tick.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});};f();setInterval(f,30000);}
 """
 
 
@@ -1150,7 +1146,7 @@ def authorised(q, ip="", cookie=""):
     return ok
 
 class H(BaseHTTPRequestHandler):
-    server_version='Warrant'; sys_version=''; timeout=15
+    server_version='SecondShift'; sys_version=''; timeout=15
     def log_message(self,*a): pass
     def send_body(self, code, body, ctype):
         self.send_response(code); self.send_header("content-type",ctype)
@@ -1173,12 +1169,16 @@ class H(BaseHTTPRequestHandler):
             return self.send_body(200, json.dumps({"ok":True,"audit_valid":verify_audit(full)}).encode(), "application/json")
         if path == "/api/brief":
             ranked, blocks = plan(s)
-            body = json.dumps({"agent":"Warrant","agent_brief":agent_brief(s),"plan":blocks,
+            body = json.dumps({"agent":"Second Shift","agent_brief":agent_brief(s),"plan":blocks,
               "ranked":[{"title":c["title"],"score":sc,"why":why,"evidence":c["evidence"],"deadline":c["deadline"]} for (sc,why),c in ranked],
               "proof_packets":[proof_packet(s,c) for c in s["commitments"]],
               "plan_states":plan_states(s),
               "connectors":connectors(),"audit_events":len(s["audit"]),"audit_valid":verify_audit(s),"weights":s["weights"]},indent=1).encode()
             return self.send_body(200, body, "application/json")
+        if path == "/api/shift":
+            user=parse_qs(urlparse(self.path).query).get("user",[""])[0].strip()
+            r=fetch_shift(user) if user else {"ok":False,"error":"user required"}
+            return self.send_body(200 if r.get("ok") else 502, json.dumps(r,indent=1).encode(), "application/json")
         if path == "/api/evidence":
             return self.send_body(200, json.dumps(evidence_report(s),indent=1).encode(), "application/json")
         if path == "/api/mirror.json":
@@ -1193,7 +1193,9 @@ class H(BaseHTTPRequestHandler):
             return self.send_body(200, ("\n".join(lines)+"\n").encode(), "text/markdown; charset=utf-8")
         if path == "/app.js": return self.send_body(200, APP_JS.encode(), "text/javascript; charset=utf-8")
         if path != "/": return self.send_body(404, b"not found", "text/plain")
-        return self.send_body(200, page(s,owner=owner).encode(), "text/html; charset=utf-8")
+        qs=parse_qs(urlparse(self.path).query); user=qs.get("user",[""])[0].strip()
+        shift=fetch_shift(user) if user else None
+        return self.send_body(200, page(s,owner=owner,shift=shift,shift_user=user).encode(), "text/html; charset=utf-8")
     def do_POST(self):
         if LOCAL_DEMO:
             host=self.headers.get("host","")
@@ -1230,6 +1232,10 @@ class H(BaseHTTPRequestHandler):
                 r=import_github(s); save(s); return self.send_body(200 if r.get("ok") else 502,json.dumps(r).encode(),"application/json")
             elif path == "/sync-decision":
                 r=sync_decision_issue(s, q.get("id",[""])[0]); return self.send_body(200 if r.get("ok") else 502,json.dumps(r).encode(),"application/json")
+            elif path == "/file-brief":
+                r=fetch_shift(q.get("user",[""])[0].strip())
+                if not r.get("ok"): return self.send_body(502,json.dumps(r).encode(),"application/json")
+                r=file_brief_issue(s, r["brief"]); return self.send_body(200 if r.get("ok") else 502,json.dumps(r).encode(),"application/json")
             elif path == "/publish":
                 r=publish_plan(s); return self.send_body(200 if r.get("ok") else 502,json.dumps(r).encode(),"application/json")
             else: return self.send_body(404,b"not found","text/plain")
@@ -1239,5 +1245,5 @@ class H(BaseHTTPRequestHandler):
         self.send_response(303); self.send_header("location","/"); self.end_headers()
 
 if __name__ == "__main__":
-    print(f"Warrant on :{PORT} local_demo={LOCAL_DEMO} owner_token={'set' if OWNER_TOKEN else 'unset'}", flush=True)
+    print(f"Second Shift on :{PORT} local_demo={LOCAL_DEMO} owner_token={'set' if OWNER_TOKEN else 'unset'}", flush=True)
     ThreadingHTTPServer(("127.0.0.1" if LOCAL_DEMO else "0.0.0.0",PORT),H).serve_forever()
