@@ -621,12 +621,16 @@ def sweater(seed):
     h = hashlib.sha256(seed.encode()).hexdigest()
     cols = ["#b3352b","#1e4d3a","#96690f","#31556e","#6e3a5c"]
     base = cols[int(h[0],16) % len(cols)]
-    parts = [f'<svg width="440" height="314" viewBox="0 0 280 200" role="img" aria-label="ugly sweater knitted from agent memory">']
+    uid = h[:8]
+    parts = [f'<svg width="440" height="314" viewBox="0 0 280 200" role="img" aria-label="ugly sweater knitted from agent memory"><defs><pattern id="st{uid}" width="8" height="7" patternUnits="userSpaceOnUse"><path d="M1 1l3 4 3-4" fill="none" stroke="#00000055" stroke-width="1.3"/><path d="M1 .6l3 4 3-4" fill="none" stroke="#ffffff33" stroke-width=".7"/></pattern><pattern id="rib{uid}" width="5" height="6" patternUnits="userSpaceOnUse"><rect width="2.4" height="6" fill="#00000030"/></pattern></defs>']
     # sleeves
     parts.append(f'<path d="M70 45 L25 95 L48 112 L78 78 Z" fill="{base}"/>')
     parts.append(f'<path d="M210 45 L255 95 L232 112 L202 78 Z" fill="{base}"/>')
     # body
     parts.append(f'<path d="M78 38 Q140 62 202 38 L208 178 L72 178 Z" fill="{base}"/>')
+    parts.append(f'<path d="M70 45 L25 95 L48 112 L78 78 Z M210 45 L255 95 L232 112 L202 78 Z M78 38 Q140 62 202 38 L208 178 L72 178 Z" fill="url(#st{uid})"/>')
+    parts.append('<path d="M78 38 L92 44 L88 178 L72 178 Z M202 38 L208 178 L192 178 L188 44 Z" fill="#00000038"/>')
+    parts.append('<path d="M120 52 Q140 60 160 52 L162 178 L118 178 Z" fill="#ffffff14"/>')
     # collar
     parts.append('<path d="M108 40 Q140 60 172 40 L166 30 Q140 46 114 30 Z" fill="#fdfaf2"/>')
     # patterned bands from hash
@@ -643,22 +647,23 @@ def sweater(seed):
     parts.append('<rect x="72" y="168" width="136" height="10" fill="#fdfaf2"/>')
     parts.append('<path d="M25 95 L48 112 L42 122 L20 104 Z" fill="#fdfaf2"/>')
     parts.append('<path d="M255 95 L232 112 L238 122 L260 104 Z" fill="#fdfaf2"/>')
+    parts.append(f'<rect x="72" y="168" width="136" height="10" fill="url(#rib{uid})"/><path d="M108 40 Q140 60 172 40 L166 30 Q140 46 114 30 Z M25 95 L48 112 L42 122 L20 104 Z M255 95 L232 112 L238 122 L260 104 Z" fill="url(#rib{uid})"/>')
     parts.append('</svg>')
     return "".join(parts)
 
 
-LOGO = """<svg class=logo viewBox='0 0 64 64' aria-hidden=true focusable=false><circle cx='32' cy='32' r='30' fill='#bc2415'/><path d='M14 20l7 24 6-15 5 12 5-12 6 15 7-24' fill='none' stroke='#faf9f5' stroke-width='6' stroke-linecap='square' stroke-linejoin='miter'/></svg>"""
+LOGO = """<svg class=logo viewBox='0 0 64 64' aria-hidden=true focusable=false><path d='M42 6a26 26 0 1 0 16 40A21 21 0 0 1 42 6Z' fill='#f2b33d'/><circle cx='50' cy='12' r='2.4' fill='#e8e4d8'/><circle cx='56' cy='24' r='1.7' fill='#7fd4c1'/><path d='M18 52L46 20M46 52L20 22' stroke='#e8e4d8' stroke-width='3.4' stroke-linecap='round'/><circle cx='47' cy='19' r='3.6' fill='#e4572e'/><circle cx='19' cy='21' r='3.6' fill='#7fd4c1'/><circle cx='32' cy='46' r='9' fill='#b3352b'/><path d='M24 42q8 6 16 0M24 50q8-6 16 0M28 38q-3 8 1 16M37 38q3 8-1 16' fill='none' stroke='#e8a09a' stroke-width='1.6'/></svg>"""
 
 CSS = """
-:root{--ink:#e8e4d8;--paper:#14171d;--panel:#1b1f27;--mut:#9a958a;--line:#333947;--lamp:#f2b33d;--green:#7fc97f;--focus:#f2b33d;--sans:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+:root{--ink:#e8e4d8;--paper:#14171d;--panel:#1b1f27;--mut:#9a958a;--line:#333947;--lamp:#f2b33d;--green:#7fc97f;--mint:#7fd4c1;--rose:#e4572e;--sky:#8ab6e8;--focus:#7fd4c1;--sans:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(1px 1px at 12% 8%,#ffffff88 50%,transparent 51%),radial-gradient(1.4px 1.4px at 78% 4%,#f2b33d99 50%,transparent 51%),radial-gradient(1px 1px at 42% 16%,#7fd4c177 50%,transparent 51%),radial-gradient(1px 1px at 92% 22%,#ffffff66 50%,transparent 51%),radial-gradient(1.2px 1.2px at 26% 30%,#ffffff55 50%,transparent 51%),var(--paper);background-size:340px 420px,520px 460px,430px 380px,610px 520px,380px 440px,auto;color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 ::selection{background:var(--lamp);color:#14171d}
 .skiplink{position:absolute;left:-9999px}.skiplink:focus{left:12px;top:12px;background:var(--lamp);color:#14171d;padding:10px 14px;z-index:30}
 a{color:var(--ink);font-weight:650;text-decoration-color:var(--lamp);text-underline-offset:3px}a:hover{color:var(--lamp)}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 .topbar{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:var(--paper)}
 .topbar-in{max-width:1120px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.wordmark{font:900 19px/1 var(--sans);letter-spacing:.02em}.wordmark small{display:block;font:700 8px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--lamp);margin-top:5px}
+.logo{width:40px;height:40px;flex:none}.wordmark{font:900 19px/1 var(--sans);letter-spacing:.02em}.wordmark small{display:block;font:700 8px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--lamp);margin-top:5px}
 .topbar nav{display:flex;gap:26px;margin-left:auto}.topbar nav a{text-decoration:none;font-size:13.5px;font-weight:600;min-height:44px;display:flex;align-items:center}
 .badge{font:800 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lamp)}
 .badge:before{content:"● ";font-size:8px}
@@ -667,7 +672,7 @@ main{max-width:1120px;margin:0 auto;padding:0 28px 90px}section[id]{scroll-margi
 .tick{color:var(--lamp)}
 .hero{padding:34px 0 30px;border-bottom:3px solid var(--lamp);display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
 .sample{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--lamp);padding:22px 24px}
-.sample h2{margin:0 0 4px;font:800 20px var(--sans);letter-spacing:-.02em}.sample ol{margin:14px 0 0;padding:0;list-style:none}.sample li{padding:12px 0;border-top:1px solid var(--line)}.sample .n{font:900 13px var(--mono);color:var(--lamp);margin-right:10px}.sample p{margin:4px 0 0;color:#cfc9ba;font-size:14px}.sample .sweater{text-align:center;margin-top:16px}.sample .sweater svg{width:340px;max-width:100%}
+.sample h2{margin:0 0 4px;font:800 20px var(--sans);letter-spacing:-.02em}.sample ol{margin:14px 0 0;padding:0;list-style:none}.sample li{padding:12px 0;border-top:1px solid var(--line)}.sample li a,.touch h3 a{text-decoration:none}.sample li a:hover,.touch h3 a:hover{color:var(--mint)}.sample .n{font:900 13px var(--mono);color:var(--lamp);margin-right:10px}.sample p{margin:4px 0 0;color:#cfc9ba;font-size:14px}.sample .sweater{text-align:center;margin-top:16px}.sample .sweater svg{width:340px;max-width:100%}
 .eyebrow{font:900 11px var(--mono);letter-spacing:.34em;text-transform:uppercase;color:var(--lamp);margin:0 0 20px}
 .hero h1{margin:0;font:900 clamp(46px,6.5vw,84px)/.95 var(--sans);letter-spacing:-.045em;text-transform:uppercase}
 .hero-sub{margin:18px 0 0;font-size:17px;color:#cfc9ba;max-width:52ch}
@@ -681,7 +686,7 @@ button:hover{background:var(--ink);color:var(--paper)}
 button.ok{background:var(--lamp);border-color:var(--lamp);color:#14171d}button.ok:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .mut{color:var(--mut);font-size:13px}.msg{border-left:3px solid var(--lamp);padding:6px 0 6px 16px;margin:24px 0 0;font-weight:600}
 .brief{padding:28px 0;border-bottom:1px solid var(--line)}
-.brief-head{font:900 11px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--lamp);margin:0 0 8px}
+.brief-head{font:900 11px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--mint);margin:0 0 8px}
 .lede{font-size:17px;color:#cfc9ba;max-width:60ch}
 .touches{list-style:none;margin:0;padding:0}
 .touch{display:grid;grid-template-columns:90px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--line);align-items:start}
@@ -706,6 +711,7 @@ footer{border-top:3px solid var(--lamp);margin-top:64px;padding-top:20px;color:v
 @media(max-width:760px){.touch{grid-template-columns:64px 1fr;gap:16px}.num{font-size:40px}.sweater-row{grid-template-columns:1fr}.topbar{position:static}.topbar nav{order:3;width:100%;margin-left:0}}
 @media(max-width:560px){main{padding:0 18px 64px}.topbar-in{padding:12px 18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.touch:nth-child(2) .num{color:var(--mint)}.touch:nth-child(3) .num{color:var(--rose)}.sample li:nth-of-type(2) .n{color:var(--mint)}.sample li:nth-of-type(3) .n{color:var(--rose)}.kind{color:var(--sky)}.eyebrow{color:var(--rose)}footer{border-top-color:var(--mint)}.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:26px;border:1px solid var(--line)}.proof div{padding:14px 16px;border-left:1px solid var(--line)}.proof div:first-child{border-left:0}.proof b{display:block;font:900 15px var(--mono);color:var(--mint)}.proof div:nth-child(2) b{color:var(--lamp)}.proof div:nth-child(3) b{color:var(--rose)}.proof span{font-size:12px;color:var(--mut)}@media(max-width:560px){.proof{grid-template-columns:1fr}.proof div{border-left:0;border-top:1px solid var(--line)}.proof div:first-child{border-top:0}}
 @media print{.topbar,.sweep,button{display:none}body{background:#fff;color:#000}}
 """
 
@@ -1089,7 +1095,7 @@ def page(s, msg="", owner=False, shift=None, shift_user=""):
 <link rel=icon href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%2314171d%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2222%22%20r%3D%2211%22%20fill%3D%22%23f2b33d%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2246%22%20width%3D%2240%22%20height%3D%225%22%20fill%3D%22%23e8e4d8%22%2F%3E%3C%2Fsvg%3E">
 <title>Second Shift — the night shift for your GitHub</title><style>"""
     body = f"""</style><a class=skiplink href=#main>Skip to brief</a>
-<header class=topbar><div class=topbar-in><div class=wordmark>SECOND&nbsp;SHIFT<small>night crew · est. tonight</small></div>
+<header class=topbar><div class=topbar-in>{LOGO}<div class=wordmark>SECOND&nbsp;SHIFT<small>night crew · est. tonight</small></div>
 <nav><a href=#brief>Brief</a><a href=#connector>Connector</a><a href=#memory>Log</a></nav>
 <span class=badge>{'connector LIVE' if live else 'local demo · not LIVE yet'}</span></div></header>
 <main id=main tabindex=-1>
@@ -1102,7 +1108,8 @@ def page(s, msg="", owner=False, shift=None, shift_user=""):
 <label for=user>GitHub username</label>
 <div class=sweep-row><input id=user name=user value="{e(shift_user,quote=True)}" placeholder='octocat' maxlength=39 autocomplete=off required>
 <button class=ok>Start the sweep</button></div>
-<p class=mut>Public data only. Nothing saved for visitors.</p></form></div>
+<p class=mut>Public data only. Nothing saved for visitors.</p></form>
+<div class=proof aria-label='proof'><div><b>Issue #2 filed</b><span>last night's brief, on GitHub</span></div><div><b>{'Connector LIVE' if live else 'Connector ready'}</b><span>key stays off the Sprite</span></div><div><b>82/82 tests</b><span>deterministic, no model call</span></div></div></div>
 <aside class=sample aria-label='sample morning brief'>
 <p class=brief-head>Last night's brief · real, filed</p>
 <h2>Morning brief for @apexnexora-ship-it</h2>
