@@ -652,67 +652,79 @@ def sweater(seed):
     return "".join(parts)
 
 
-LOGO = """<svg class=logo viewBox='0 0 64 64' aria-hidden=true focusable=false><path d='M42 6a26 26 0 1 0 16 40A21 21 0 0 1 42 6Z' fill='#f2b33d'/><circle cx='50' cy='12' r='2.4' fill='#e8e4d8'/><circle cx='56' cy='24' r='1.7' fill='#7fd4c1'/><path d='M18 52L46 20M46 52L20 22' stroke='#e8e4d8' stroke-width='3.4' stroke-linecap='round'/><circle cx='47' cy='19' r='3.6' fill='#e4572e'/><circle cx='19' cy='21' r='3.6' fill='#7fd4c1'/><circle cx='32' cy='46' r='9' fill='#b3352b'/><path d='M24 42q8 6 16 0M24 50q8-6 16 0M28 38q-3 8 1 16M37 38q3 8-1 16' fill='none' stroke='#e8a09a' stroke-width='1.6'/></svg>"""
+LOGO = """<svg class=logo viewBox='0 0 64 64' aria-hidden=true focusable=false><path d='M42 6a26 26 0 1 0 16 40A21 21 0 0 1 42 6Z' fill='#171a1f'/><circle cx='50' cy='12' r='2.4' fill='#c62f1d'/><circle cx='56' cy='24' r='1.7' fill='#171a1f'/><path d='M18 52L46 20M46 52L20 22' stroke='#171a1f' stroke-width='3.4' stroke-linecap='round'/><circle cx='47' cy='19' r='3.6' fill='#c62f1d'/><circle cx='19' cy='21' r='3.6' fill='#171a1f'/><circle cx='32' cy='46' r='9' fill='#c62f1d'/><path d='M24 42q8 6 16 0M24 50q8-6 16 0M28 38q-3 8 1 16M37 38q3 8-1 16' fill='none' stroke='#f3c1ba' stroke-width='1.6'/></svg>"""
 
 CSS = """
-:root{--ink:#e8e4d8;--paper:#14171d;--panel:#1b1f27;--mut:#9a958a;--line:#333947;--lamp:#f2b33d;--green:#7fc97f;--mint:#7fd4c1;--rose:#e4572e;--sky:#8ab6e8;--focus:#7fd4c1;--sans:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(1px 1px at 12% 8%,#ffffff88 50%,transparent 51%),radial-gradient(1.4px 1.4px at 78% 4%,#f2b33d99 50%,transparent 51%),radial-gradient(1px 1px at 42% 16%,#7fd4c177 50%,transparent 51%),radial-gradient(1px 1px at 92% 22%,#ffffff66 50%,transparent 51%),radial-gradient(1.2px 1.2px at 26% 30%,#ffffff55 50%,transparent 51%),var(--paper);background-size:340px 420px,520px 460px,430px 380px,610px 520px,380px 440px,auto;color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
-::selection{background:var(--lamp);color:#14171d}
-.skiplink{position:absolute;left:-9999px}.skiplink:focus{left:12px;top:12px;background:var(--lamp);color:#14171d;padding:10px 14px;z-index:30}
-a{color:var(--ink);font-weight:650;text-decoration-color:var(--lamp);text-underline-offset:3px}a:hover{color:var(--lamp)}
-:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-.topbar{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:var(--paper)}
-.topbar-in{max-width:1120px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.logo{width:40px;height:40px;flex:none}.wordmark{font:900 19px/1 var(--sans);letter-spacing:.02em}.wordmark small{display:block;font:700 8px var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--lamp);margin-top:5px}
-.topbar nav{display:flex;gap:26px;margin-left:auto}.topbar nav a{text-decoration:none;font-size:13.5px;font-weight:600;min-height:44px;display:flex;align-items:center}
-.badge{margin-left:auto;font:800 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lamp)}
-.badge:before{content:"● ";font-size:8px}
-main{max-width:1120px;margin:0 auto;padding:0 28px 90px}section[id]{scroll-margin-top:90px}
-.dateline{font:700 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0;padding:18px 0 0}
-.tick{color:var(--lamp)}
-.hero{padding:34px 0 30px;min-height:calc(100vh - 150px);display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
-.sample{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--lamp);padding:22px 24px}
-.sample h2{margin:0 0 4px;font:800 20px var(--sans);letter-spacing:-.02em}.sample ol{margin:14px 0 0;padding:0;list-style:none}.sample li{padding:12px 0;border-top:1px solid var(--line)}.sample li a,.touch h3 a{text-decoration:none}.sample li a:hover,.touch h3 a:hover{color:var(--mint)}.sample .n{font:900 13px var(--mono);color:var(--lamp);margin-right:10px}.sample p{margin:4px 0 0;color:#cfc9ba;font-size:14px}.sample .sweater{text-align:center;margin-top:16px}.sample .touch{grid-template-columns:56px 1fr;gap:14px;padding:14px 0}.sample .num{font-size:38px}.sample .touch h3{font-size:20px}.sample .sweater svg{width:300px;max-width:100%}
-.eyebrow{font:900 11px var(--mono);letter-spacing:.34em;text-transform:uppercase;color:var(--lamp);margin:0 0 20px}
-.hero h1{margin:0;font:900 clamp(46px,6.5vw,84px)/.95 var(--sans);letter-spacing:-.045em;text-transform:uppercase}
-.hero-sub{margin:18px 0 0;font-size:17px;color:#cfc9ba;max-width:52ch}
-.sweep{margin-top:24px;max-width:560px}.sweep label{font:800 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
-.sweep-row{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap}
-input,button,textarea,select{min-height:52px;font:inherit;border:1.5px solid var(--line);border-radius:0;background:var(--panel);color:var(--ink);padding:10px 14px}
-.sweep-row input{flex:1;min-width:220px;font:700 18px var(--mono)}
-input:focus{border-color:var(--lamp);outline:none}
-button{cursor:pointer;font-weight:800;border:1.5px solid var(--ink);padding:10px 22px;background:transparent;color:var(--ink);transition:background .15s,color .15s}
-button:hover{background:var(--ink);color:var(--paper)}
-button.ok{background:var(--lamp);border-color:var(--lamp);color:#14171d}button.ok:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.mut{color:var(--mut);font-size:13px}.msg{border-left:3px solid var(--lamp);padding:6px 0 6px 16px;margin:24px 0 0;font-weight:600}
-.brief{padding:28px 0;border-bottom:1px solid var(--line)}
-.brief-head{font:900 11px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--mint);margin:0 0 8px}
-.lede{font-size:17px;color:#cfc9ba;max-width:60ch}
-.touches{list-style:none;margin:0;padding:0}
-.touch{display:grid;grid-template-columns:90px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--line);align-items:start}
-.num{font:900 64px/.9 var(--sans);letter-spacing:-.05em;color:var(--lamp);font-variant-numeric:tabular-nums}
-.kind{font:800 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin:4px 0 8px}
-.touch h3{margin:0 0 8px;font:800 clamp(22px,3vw,32px)/1.1 var(--sans);letter-spacing:-.03em}
-.why{margin:0;color:#cfc9ba;font-size:16px;max-width:62ch}
-.sweater-row{display:grid;grid-template-columns:440px 1fr;gap:40px;align-items:center;margin-top:28px;background:var(--panel);padding:28px;border:1px solid var(--line)}
-.sweater svg{max-width:100%;height:auto;width:420px}
-.sweater-row h2{margin:0 0 10px;font:800 26px var(--sans);letter-spacing:-.03em}
-.sweater-row p{color:#cfc9ba}
-.panel{border-top:2px solid var(--ink);padding:24px 0 28px;margin-top:36px}
-.panel h2{margin:0 0 16px;font:800 26px var(--sans);letter-spacing:-.035em}
-.panel ul{margin:0;padding:0;list-style:none}.panel li{padding:9px 0;border-top:1px solid var(--line)}
-.panel form{margin-top:14px}.sub{color:var(--mut);max-width:72ch}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:9px}.dot.on{background:var(--green)}.dot.off{background:var(--lamp)}
-.inline{display:inline-flex;gap:8px;align-items:center}.inline input{min-height:44px;width:150px}.inline button{min-height:44px;padding:6px 16px}
-footer{border-top:3px solid var(--lamp);margin-top:28px;align-items:center;padding-top:20px;color:var(--mut);font-size:13px;display:flex;gap:26px;flex-wrap:wrap}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.hero{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}.touch{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
-@media(max-width:860px){.hero{grid-template-columns:1fr}}
-@media(max-width:760px){.touch{grid-template-columns:64px 1fr;gap:16px}.num{font-size:40px}.sweater-row{grid-template-columns:1fr}.topbar{position:static}.topbar nav{order:3;width:100%;margin-left:0}}
-@media(max-width:560px){main{padding:0 18px 64px}.topbar-in{padding:12px 18px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-.touch:nth-child(2) .num{color:var(--mint)}.touch:nth-child(3) .num{color:var(--rose)}.sample li:nth-of-type(2) .n{color:var(--mint)}.sample li:nth-of-type(3) .n{color:var(--rose)}.kind{color:var(--sky)}.eyebrow{color:var(--rose)}footer{border-top-color:var(--mint)}.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:26px;border:1px solid var(--line)}.proof div{padding:14px 16px;border-left:1px solid var(--line)}.proof div:first-child{border-left:0}.proof b{display:block;font:900 15px var(--mono);color:var(--mint)}.proof div:nth-child(2) b{color:var(--lamp)}.proof div:nth-child(3) b{color:var(--rose)}.proof span{font-size:12px;color:var(--mut)}@media(max-width:560px){.proof{grid-template-columns:1fr}.proof div{border-left:0;border-top:1px solid var(--line)}.proof div:first-child{border-top:0}}
-@media print{.topbar,.sweep,button{display:none}body{background:#fff;color:#000}}
+:root{--paper:#fbfbf8;--card:#ffffff;--ink:#171a1f;--ink2:#3c4149;--mut:#6d727c;--line:#e3e1d8;--rule:#171a1f;--stamp:#c62f1d;--focus:#c62f1d;--sans:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--paper)}
+.skiplink{position:absolute;left:-9999px}.skiplink:focus{left:12px;top:12px;background:var(--ink);color:#fff;padding:10px 14px;z-index:30}
+a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:#c9c6ba;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--stamp);color:var(--stamp)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
+.topbar{border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1160px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:34px;height:34px;flex:none}
+.wordmark{font:800 17px/1 var(--sans);letter-spacing:-.02em}
+.wordmark small{display:block;font:600 10.5px var(--mono);letter-spacing:.08em;color:var(--mut);margin-top:4px;text-transform:none}
+.badge{margin-left:auto;font:600 11px var(--mono);letter-spacing:.06em;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.badge:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#2e9e5b;margin-right:8px;vertical-align:1px}
+main{max-width:1160px;margin:0 auto;padding:0 32px 64px}
+.hero{padding:56px 0 40px;min-height:calc(100vh - 140px);display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.eyebrow{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--stamp);margin:0 0 22px}
+.eyebrow:before{content:"";display:inline-block;width:26px;height:2px;background:var(--stamp);vertical-align:middle;margin-right:12px}
+.hero h1{margin:0;font:800 clamp(52px,6.2vw,88px)/.98 var(--sans);letter-spacing:-.045em}
+.hero h1 em{font-style:normal;color:var(--stamp)}
+.hero-sub{margin:24px 0 0;font-size:18px;line-height:1.6;color:var(--ink2);max-width:46ch}
+.sweep{margin-top:36px;max-width:520px}
+.sweep label{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.sweep-row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+input,button,textarea,select{min-height:52px;font:inherit;border:1px solid #d8d5ca;border-radius:12px;background:var(--card);color:var(--ink);padding:10px 16px}
+.sweep-row input{flex:1;min-width:220px;font:600 17px var(--mono);box-shadow:0 1px 2px rgba(23,26,31,.05)}
+input:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px rgba(23,26,31,.08)}
+button{cursor:pointer;font-weight:700;border:1px solid var(--ink);padding:10px 24px;background:var(--card);color:var(--ink);border-radius:12px;transition:background .15s,color .15s,transform .15s}
+button:hover{background:var(--ink);color:#fff}
+button:active{transform:translateY(1px)}
+button.ok{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 8px 20px rgba(23,26,31,.16)}
+button.ok:hover{background:var(--stamp);border-color:var(--stamp)}
+.mut{color:var(--mut);font-size:13px}
+.try{margin:18px 0 0;font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.chip{min-height:34px;padding:5px 14px;border-radius:999px;font:600 13px var(--mono);border-color:var(--line);background:var(--card)}.chip:hover{border-color:var(--ink)}
+.msg{border-left:3px solid var(--stamp);padding:6px 0 6px 16px;margin:24px 0 0;font-weight:600}
+.sample{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:54px 32px 26px;box-shadow:0 24px 60px rgba(23,26,31,.10),0 2px 6px rgba(23,26,31,.05);transform:rotate(.4deg)}
+.sample:before{content:"";position:absolute;left:0;right:0;top:14px;height:8px;background:radial-gradient(circle 3.5px at 14px 4px,var(--paper) 3.5px,transparent 4px);background-size:28px 8px;background-repeat:repeat-x}
+.stamp{position:absolute;right:28px;top:26px;transform:rotate(7deg);border:2px solid var(--stamp);color:var(--stamp);border-radius:6px;padding:4px 10px;font:800 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.92}
+.brief-head{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 6px;padding-right:170px}.brief-head .user{white-space:nowrap}
+.sample h2{margin:0 0 4px;font:800 23px/1.2 var(--sans);letter-spacing:-.03em}.sample h2 .user{white-space:nowrap}
+.sample ol{margin:18px 0 0;padding:0;list-style:none}
+.sample li{padding:15px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:40px 1fr;gap:6px}
+.sample li a,.touch h3 a{text-decoration:none}
+.sample li a:hover,.touch h3 a:hover{color:var(--stamp)}
+.sample .n{font:700 13px var(--mono);color:var(--stamp);padding-top:3px}
+.sample p{margin:3px 0 0;color:var(--ink2);font-size:14px;grid-column:2}
+.sample .sweater{text-align:center;margin-top:20px;border-top:1px dashed #d8d5ca;padding-top:18px}
+.sample .sweater svg{width:280px;max-width:100%}
+.sample .mut{text-align:center}
+.touches{list-style:none;margin:14px 0 0;padding:0}
+.touch{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
+.num{font:800 34px/1 var(--sans);letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.kind{font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:2px 0 6px}
+.touch h3{margin:0 0 6px;font:750 20px/1.2 var(--sans);letter-spacing:-.02em}
+.why{margin:0;color:var(--ink2);font-size:14.5px;max-width:52ch}
+.sweater svg{max-width:100%;height:auto}
+footer{border-top:1px solid var(--line);margin-top:8px;padding-top:22px;color:var(--mut);font-size:13px;display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--ink2);text-decoration:none}footer a:hover{color:var(--stamp)}
+details.owner{margin-left:auto}details.owner summary{cursor:pointer;font-size:12px;color:var(--mut);list-style:none}details.owner summary::-webkit-details-marker{display:none}details.owner .inline{margin:10px 0 0}
+.inline{display:inline-flex;gap:8px;align-items:center;margin-left:auto}
+.inline input{min-height:40px;width:130px;border-radius:9px;padding:6px 12px}
+.inline button{min-height:40px;padding:6px 16px;border-radius:9px}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero>div{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.sample{animation:rise .6s .08s cubic-bezier(.2,.7,.2,1) both}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:44px;padding-top:40px;min-height:0}.sample{transform:none}}
+@media(max-width:560px){main{padding:0 20px 48px}.topbar-in{padding:14px 20px}.sample{padding:26px 22px 22px}.stamp{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.sample{transform:none}}
+@media print{.topbar,.sweep,button{display:none}body{background:#fff}}
 """
 
 def breakdown(c, w, now=None):
@@ -1070,47 +1082,48 @@ def page(s, msg="", owner=False, shift=None, shift_user=""):
             f"<h3><a href=\"{e(t['url'],quote=True)}\" rel=noopener>{e(t['title'])}</a></h3><p class=why>{e(t['why'])}</p></div></li>"
             for i,t in enumerate(b["touch_today"])) or "<li class=touch><div><h3>Quiet night.</h3><p class=why>Nothing waiting on you.</p></div></li>"
         output = f"""<aside class=sample aria-label='morning brief'>
-<p class=brief-head>Morning brief · @{e(b['user'])}</p>
+<span class=stamp>Fresh off shift</span><p class=brief-head>Morning brief · <span class=user>@{e(b['user'])}</span></p>
 <ol class=touches>{rows}</ol>
 <div class=sweater>{sweater(b['sweater_seed'])}</div>
-<p class=mut>Knitted from the night's work. Same night, same sweater.</p>
+<p class=mut>Knitted from the work — same work, same sweater.</p>
 {('<form method=post action=/file-brief><input type=hidden name=user value="'+e(b['user'],quote=True)+'"><button class=ok>File this brief as a GitHub issue</button></form>') if can_mutate else ''}
 </aside>"""
     elif shift and not shift.get("ok"):
         output = f"<aside class=sample aria-label='morning brief'><p class=msg role=status>Shift could not sweep: {e(str(shift.get('error','')))}.</p></aside>"
     else:
         output = f"""<aside class=sample aria-label='sample morning brief'>
-<p class=brief-head>Last night's brief · real, filed</p>
-<h2>Morning brief for @apexnexora-ship-it</h2>
-<p><a href="https://github.com/apexnexora-ship-it/warrant-hackmas/issues/2" rel=noopener>Read it on GitHub, issue #2</a></p>
+<span class=stamp>Filed · issue #2</span><p class=brief-head>Sample brief</p>
+<h2>Morning brief for <span class=user>@apexnexora-ship-it</span></h2>
+<p><a href="https://github.com/apexnexora-ship-it/warrant-hackmas/issues/2" rel=noopener>Read issue #2 on GitHub</a></p>
 <ol>
 <li><span class=n>01</span><a href="https://github.com/apexnexora-ship-it/warrant-hackmas/issues/1" rel=noopener>Ship Warrant Hack-mas submission before deadline</a><p>Assigned, untouched. One comment restarts it.</p></li>
 <li><span class=n>02</span><a href="https://github.com/apexnexora-ship-it/warrant-hackmas" rel=noopener>warrant-hackmas</a><p>Open issues where you last pushed. Triage one.</p></li>
 <li><span class=n>03</span><a href="https://github.com/apexnexora-ship-it/coderabbit-test-audit" rel=noopener>coderabbit-test-audit</a><p>Quiet for 10 days, issues still open.</p></li>
 </ol>
 <div class=sweater>{sweater('0e01b3197259e038')}</div>
-<p class=mut>Knitted from that night's work. Yours will differ.</p>
+<p class=mut>Knitted from the work. Yours will differ.</p>
 </aside>"""
     owner_links = ("""<form method=post action=/import-github class=inline><button>Import issues</button></form>
 <form method=post action=/publish class=inline><button>File plan</button></form>""" if can_mutate else
-        '<form method=post action=/unlock class=inline><input type=password name=token placeholder="owner" autocomplete=off aria-label="owner token to unlock"><button>Unlock</button></form>')
+        '<details class=owner><summary>Owner</summary><form method=post action=/unlock class=inline><input type=password name=token placeholder="owner" autocomplete=off aria-label="owner token to unlock"><button>Unlock</button></form></details>')
     head = """<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>
 <meta name=description content='Second Shift: type a GitHub username; the night shift sweeps it and leaves three things worth touching today.'>
-<link rel=icon href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%2314171d%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2222%22%20r%3D%2211%22%20fill%3D%22%23f2b33d%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2246%22%20width%3D%2240%22%20height%3D%225%22%20fill%3D%22%23e8e4d8%22%2F%3E%3C%2Fsvg%3E">
+<link rel=icon href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fbfbf8%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2222%22%20r%3D%2211%22%20fill%3D%22%23171a1f%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2246%22%20width%3D%2240%22%20height%3D%225%22%20fill%3D%22%23c62f1d%22%2F%3E%3C%2Fsvg%3E">
 <title>Second Shift — the night shift for your GitHub</title><style>"""
     body = f"""</style><a class=skiplink href=#main>Skip to brief</a>
-<header class=topbar><div class=topbar-in>{LOGO}<div class=wordmark>SECOND&nbsp;SHIFT<small>night crew · est. tonight</small></div>
+<header class=topbar><div class=topbar-in>{LOGO}<div class=wordmark>SECOND&nbsp;SHIFT<small>morning brief for GitHub</small></div>
 <span class=badge>{'connector LIVE' if live else 'local demo · not LIVE yet'}</span></div></header>
 <main id=main tabindex=-1>
 <section class=hero><div>
 <p class=eyebrow>While you sleep</p>
-<h1>We work<br>the night<br>shift.</h1>
-<p class=hero-sub>Type a GitHub username; the night shift sweeps it and leaves three things worth touching today, plus a sweater knitted from the work.</p>
+<h1>We work<br>the night<br>shift<em>.</em></h1>
+<p class=hero-sub>Type a GitHub username. We sweep it and leave three things worth touching today, plus a sweater knitted from the work.</p>
 <form method=get action=/ class=sweep id=brief>
 <label for=user>GitHub username</label>
 <div class=sweep-row><input id=user name=user value="{e(shift_user,quote=True)}" placeholder='octocat' maxlength=39 autocomplete=off required>
 <button class=ok>Start the sweep</button></div>
-<p class=mut>Public data only. Nothing saved for visitors.{' read-only demo.' if not can_mutate else ''}</p></form>
+<p class=mut>Public data only · nothing saved for visitors{' · read-only demo' if not can_mutate else ''}</p>
+<p class=try>Try <button type=button class=chip data-user=octocat>@octocat</button><button type=button class=chip data-user=torvalds>@torvalds</button></p></form>
 {f'<p class=msg role=status>{e(msg)}</p>' if msg else ''}
 </div>
 {output}
@@ -1121,6 +1134,7 @@ def page(s, msg="", owner=False, shift=None, shift_user=""):
 
 
 APP_JS = r"""
+document.querySelectorAll('.chip[data-user]').forEach(c=>c.addEventListener('click',()=>{const i=document.getElementById('user');i.value=c.dataset.user;i.form.requestSubmit();}));
 const tick=document.getElementById('tick');
 if(tick){const f=()=>{tick.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});};f();setInterval(f,30000);}
 """
