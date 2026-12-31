@@ -1,0 +1,24 @@
+# Whitelist publish only (see PUBLISH.md). Default-deny: everything is
+# ignored — internal docs (AUDIT.md, WIN-PLAN.md, SUBMIT-DRAFT.md,
+# DEPLOY.md, DESIGN-*.md, RESEARCH.md), stale previews (preview-*.png),
+# generated artifacts (mirror.json, proofelf-hackmas.tar.gz), state
+# (data/), caches and secrets (.env) — except the exact public files
+# re-allowed below. Add a public file here and in PUBLISH.md together.
+*
+!/.gitignore
+!/DEMO-SILENT.md
+!/LICENSE
+!/PUBLISH.md
+!/README.md
+!/agent.py
+!/demo-captions.srt
+!/favicon.svg
+!/logo.svg
+!/remotion/
+!/remotion/package.json
+!/remotion/src/
+!/remotion/src/WarrantDemo.tsx
+!/remotion/src/index.tsx
+!/remotion/tsconfig.json
+!/tests/
+!/tests/test_agent.py
