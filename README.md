@@ -17,7 +17,7 @@ leaves a morning brief: the three things to touch today, with reasons.
 > swept through the GitHub connector. The owner's morning brief was
 > filed as a real issue through the connector and read back:
 > https://github.com/apexnexora-ship-it/warrant-hackmas/issues/2
-> Tests: **82/82 PASS** (`python3 -m unittest discover -s tests`).
+> Tests: **81/81 PASS** (`python3 -m unittest discover -s tests`).
 > Share post and Hack-mas submission wait for the owner's exact go.
 > `/api/evidence` reports `live_on_sprite: false` by design: the app
 > cannot prove its own hosting from inside; the public `sprites.app`
@@ -30,9 +30,8 @@ sweeps it live — no seed, no signup, nothing stored for visitors.
 The brief is different for every person because it is their actual
 GitHub: PRs waiting on their review (oldest first), assigned issues
 going stale, and the repo they last pushed to with open issues.
-Each touch carries its age and a plain reason. A fair-isle sweater
-is knitted deterministically from the sweep — same activity, same
-sweater.
+Each touch carries its age and a plain reason, plus the sweep
+counts: repos swept, assigned issues, PRs waiting, stars.
 
 ## How the shift works
 
@@ -68,7 +67,7 @@ sweater.
 
 ```bash
 PROOFELF_LOCAL_DEMO=1 python3 agent.py   # http://127.0.0.1:8080
-python3 -m unittest discover -s tests    # 82 tests
+python3 -m unittest discover -s tests    # 81 tests
 ```
 
 Outside a Sprite the connector sweep is unavailable and the page

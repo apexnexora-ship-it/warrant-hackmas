@@ -3,7 +3,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 os.environ["PROOFELF_DATA"] = "/tmp/proofelf-test-state.json"
 from datetime import datetime, timezone
 import agent
-from agent import score, plan, connector, connectors, sweater, SEED, apply_decision, add_commitment, verify_audit, page, import_issues, import_github
+from agent import score, plan, connector, connectors, SEED, apply_decision, add_commitment, verify_audit, page, import_issues, import_github
 W={"urgency":1,"prize":1,"efficiency":1}
 now=datetime(2026,12,30,tzinfo=timezone.utc)
 class TC1(unittest.TestCase):
@@ -21,7 +21,6 @@ class TC1(unittest.TestCase):
     def test_connector_honest(self):
         r=connector("github"); self.assertFalse(r["live"]); self.assertIn("next_step",r)
     def test_github_only(self): self.assertEqual([c["connector"] for c in connectors()],["github"])
-    def test_sweater(self): self.assertEqual(sweater("x"),sweater("x")); self.assertNotEqual(sweater("x"),sweater("y"))
     def test_safe_deadline(self): self.assertEqual(SEED["commitments"][0]["deadline"],"2027-01-01T14:00:00+07:00")
     def test_decision_audit(self):
         s=copy.deepcopy(SEED); self.assertTrue(apply_decision(s,"trap","skip")); self.assertTrue(verify_audit(s))
@@ -87,8 +86,8 @@ class TC5(unittest.TestCase):
         for marker in ("Skip to brief","aria-label","prefers-reduced-motion","@media print","Second Shift","We work","Start the sweep","rel=icon","read-only demo"):
             self.assertIn(marker,h)
         self.assertIn("<script src=/app.js",h); self.assertNotIn("<script>",h); self.assertNotIn("linear-gradient",h)
-    def test_sweater_shaped(self):
-        self.assertIn("viewBox",sweater("x")); self.assertEqual(sweater("x"),sweater("x"))
+    def test_no_sweater(self):
+        h=page(copy.deepcopy(SEED)); self.assertNotIn("sweater",h.lower()); self.assertNotIn("knitted",h.lower()); self.assertIn("things flagged",h)
 
 class TC6(unittest.TestCase):
     def test_approved_trap_never_in_plan(self):
@@ -125,7 +124,7 @@ class TC7(unittest.TestCase):
         st={p["id"]:p["state"] for p in plan_states(s,now)}; self.assertEqual(st["trap"]["code"],"skipped")
     def test_page_packet_and_states(self):
         h=page(copy.deepcopy(SEED))
-        for m in ("Second Shift","not LIVE yet","morning brief","sweater","connector"):
+        for m in ("Second Shift","not LIVE yet","morning brief","things flagged","connector"):
             self.assertIn(m,h.lower() if m.islower() else h)
 class TC8(unittest.TestCase):
     def test_packet_ip_evidence_consistent(self):
@@ -489,7 +488,7 @@ class TestSecondShift(unittest.TestCase):
         repos,issues,prs=self._data()
         b=agent.morning_brief("octo",repos,issues,prs,now)
         self.assertEqual([t["kind"] for t in b["touch_today"]],["review","issue","repo"])
-        self.assertEqual(b["activity"]["stars"],10); self.assertTrue(b["sweater_seed"])
+        self.assertEqual(b["activity"],{"repos":1,"open_issues":1,"prs_waiting":1,"stars":10}); self.assertNotIn("sweater_seed",b)
         self.assertIn("not AI",b["method"])
     def test_fetch_shift_mock_and_invalid(self):
         repos,issues,prs=self._data()
@@ -505,7 +504,7 @@ class TestSecondShift(unittest.TestCase):
         repos,issues,prs=self._data()
         b=agent.morning_brief("octo",repos,issues,prs,now)
         h=page(copy.deepcopy(SEED),shift={"ok":True,"brief":b},shift_user="octo",owner=True)
-        self.assertIn("Morning brief",h); self.assertIn("Review me",h); self.assertIn("Knitted from",h); self.assertIn("/file-brief",h)
+        self.assertIn("Morning brief",h); self.assertIn("Review me",h); self.assertIn("repos swept",h); self.assertNotIn("Knitted",h); self.assertIn("/file-brief",h)
         store={}
         def tr(method,path,payload=None):
             if method=="GET" and "issues?state=all" in path: return 200,list(store.values())

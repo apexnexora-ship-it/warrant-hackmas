@@ -616,43 +616,8 @@ def sync_decision_issue(s, cid, transport=None):
     return {"ok":ok,"action":"synced","state":want,"number":num,"comment":comment_ok,
             "readback_state":got.get("state") if isinstance(got,dict) else None}
 
-def sweater(seed):
-    """Deterministic fair-isle sweater: body, sleeves, collar, patterned bands."""
-    h = hashlib.sha256(seed.encode()).hexdigest()
-    cols = ["#b3352b","#1e4d3a","#96690f","#31556e","#6e3a5c"]
-    base = cols[int(h[0],16) % len(cols)]
-    uid = h[:8]
-    parts = [f'<svg width="440" height="314" viewBox="0 0 280 200" role="img" aria-label="ugly sweater knitted from agent memory"><defs><pattern id="st{uid}" width="8" height="7" patternUnits="userSpaceOnUse"><path d="M1 1l3 4 3-4" fill="none" stroke="#00000055" stroke-width="1.3"/><path d="M1 .6l3 4 3-4" fill="none" stroke="#ffffff33" stroke-width=".7"/></pattern><pattern id="rib{uid}" width="5" height="6" patternUnits="userSpaceOnUse"><rect width="2.4" height="6" fill="#00000030"/></pattern></defs>']
-    # sleeves
-    parts.append(f'<path d="M70 45 L25 95 L48 112 L78 78 Z" fill="{base}"/>')
-    parts.append(f'<path d="M210 45 L255 95 L232 112 L202 78 Z" fill="{base}"/>')
-    # body
-    parts.append(f'<path d="M78 38 Q140 62 202 38 L208 178 L72 178 Z" fill="{base}"/>')
-    parts.append(f'<path d="M70 45 L25 95 L48 112 L78 78 Z M210 45 L255 95 L232 112 L202 78 Z M78 38 Q140 62 202 38 L208 178 L72 178 Z" fill="url(#st{uid})"/>')
-    parts.append('<path d="M78 38 L92 44 L88 178 L72 178 Z M202 38 L208 178 L192 178 L188 44 Z" fill="#00000038"/>')
-    parts.append('<path d="M120 52 Q140 60 160 52 L162 178 L118 178 Z" fill="#ffffff14"/>')
-    # collar
-    parts.append('<path d="M108 40 Q140 60 172 40 L166 30 Q140 46 114 30 Z" fill="#fdfaf2"/>')
-    # patterned bands from hash
-    for band in range(4):
-        y = 74 + band*26
-        for i in range(12):
-            c = cols[int(h[(band*12+i) % 64],16) % len(cols)]
-            x = 82 + i*10
-            if (band + i) % 2 == 0:
-                parts.append(f'<path d="M{x} {y+8} l5-8 l5 8 l-5 8 Z" fill="{c}"/>')
-            else:
-                parts.append(f'<rect x="{x}" y="{y}" width="9" height="9" fill="{c}"/>')
-    # hem + cuffs
-    parts.append('<rect x="72" y="168" width="136" height="10" fill="#fdfaf2"/>')
-    parts.append('<path d="M25 95 L48 112 L42 122 L20 104 Z" fill="#fdfaf2"/>')
-    parts.append('<path d="M255 95 L232 112 L238 122 L260 104 Z" fill="#fdfaf2"/>')
-    parts.append(f'<rect x="72" y="168" width="136" height="10" fill="url(#rib{uid})"/><path d="M108 40 Q140 60 172 40 L166 30 Q140 46 114 30 Z M25 95 L48 112 L42 122 L20 104 Z M255 95 L232 112 L238 122 L260 104 Z" fill="url(#rib{uid})"/>')
-    parts.append('</svg>')
-    return "".join(parts)
 
-
-LOGO = """<svg class=logo viewBox='0 0 64 64' aria-hidden=true focusable=false><path d='M42 6a26 26 0 1 0 16 40A21 21 0 0 1 42 6Z' fill='#171a1f'/><circle cx='50' cy='12' r='2.4' fill='#c62f1d'/><circle cx='56' cy='24' r='1.7' fill='#171a1f'/><path d='M18 52L46 20M46 52L20 22' stroke='#171a1f' stroke-width='3.4' stroke-linecap='round'/><circle cx='47' cy='19' r='3.6' fill='#c62f1d'/><circle cx='19' cy='21' r='3.6' fill='#171a1f'/><circle cx='32' cy='46' r='9' fill='#c62f1d'/><path d='M24 42q8 6 16 0M24 50q8-6 16 0M28 38q-3 8 1 16M37 38q3 8-1 16' fill='none' stroke='#f3c1ba' stroke-width='1.6'/></svg>"""
+LOGO = "<svg class=logo viewBox='0 0 64 64' aria-hidden=true focusable=false><path d='M42 6a26 26 0 1 0 16 40A21 21 0 0 1 42 6Z' fill='#171a1f'/><circle cx='50' cy='12' r='2.4' fill='#c62f1d'/><circle cx='56' cy='24' r='1.7' fill='#171a1f'/></svg>"
 
 CSS = """
 :root{--paper:#fbfbf8;--card:#ffffff;--ink:#171a1f;--ink2:#3c4149;--mut:#6d727c;--line:#e3e1d8;--rule:#171a1f;--stamp:#c62f1d;--focus:#c62f1d;--sans:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI','Helvetica Neue',Arial,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
@@ -702,8 +667,9 @@ button.ok:hover{background:var(--stamp);border-color:var(--stamp)}
 .sample li a:hover,.touch h3 a:hover{color:var(--stamp)}
 .sample .n{font:700 13px var(--mono);color:var(--stamp);padding-top:3px}
 .sample p{margin:3px 0 0;color:var(--ink2);font-size:14px;grid-column:2}
-.sample .sweater{text-align:center;margin-top:20px;border-top:1px dashed #d8d5ca;padding-top:18px}
-.sample .sweater svg{width:280px;max-width:100%}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px;border-top:1px dashed #d8d5ca;padding-top:18px}
+.stats div{text-align:left}.stats b{display:block;font:800 30px/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}.stats span{font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
 .sample .mut{text-align:center}
 .touches{list-style:none;margin:14px 0 0;padding:0}
 .touch{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
@@ -711,7 +677,6 @@ button.ok:hover{background:var(--stamp);border-color:var(--stamp)}
 .kind{font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:2px 0 6px}
 .touch h3{margin:0 0 6px;font:750 20px/1.2 var(--sans);letter-spacing:-.02em}
 .why{margin:0;color:var(--ink2);font-size:14.5px;max-width:52ch}
-.sweater svg{max-width:100%;height:auto}
 footer{border-top:1px solid var(--line);margin-top:8px;padding-top:22px;color:var(--mut);font-size:13px;display:flex;gap:26px;flex-wrap:wrap;align-items:center}
 footer a{color:var(--ink2);text-decoration:none}footer a:hover{color:var(--stamp)}
 details.owner{margin-left:auto}details.owner summary{cursor:pointer;font-size:12px;color:var(--mut);list-style:none}details.owner summary::-webkit-details-marker{display:none}details.owner .inline{margin:10px 0 0}
@@ -907,7 +872,7 @@ def evidence_report(s, now=None):
         {"claim":"audit hash-chain intact","proven":bool(s["audit"]) and verify_audit(s),"evidence":{"events":len(s["audit"]),"caveat":"internal consistency only, not tamper-proof"}},
         {"claim":"evidence content verified","proven":any(_evidence_verified(c) for c in s["commitments"]),"evidence":"receipt = page existed+SHA-256, not claim truth/relevance; unsigned state, forgeable by anyone who can write the state file"}],
       "plan":blocks,"proof_packets":[proof_packet(s,c,now) for c in s["commitments"]],
-      "hackmas_primary":{"source":"https://fly.io/hackmas/","prizes_usd":{"grand":2500,"second":1500,"sweater":1000,"box_partner":1500},
+      "hackmas_primary":{"source":"https://fly.io/hackmas/","prizes_usd":{"grand":2500,"second":1500,"tacky_award":1000,"box_partner":1500},
         "deadline_wording":"before midnight PST on Friday, January 1, 2027 (ambiguous start/end)",
         "safe_submit_before":"2027-01-01T15:00:00+07:00","cost":"Rp0 only inside $1 welcome credit, no card; $5/mo needs card"}}
 
@@ -951,7 +916,7 @@ def agent_brief_panel(s):
 # --- Second Shift: night-shift GitHub agent -------------------------------
 # While you sleep, the shift sweeps your public GitHub through the Sprites
 # connector (key stays off the Sprite) and leaves a morning brief: the
-# three things worth touching today, plus a sweater knitted from the work.
+# three things worth touching today, with the sweep counts.
 SHIFT_CACHE = {}
 def valid_github_user(u):
     return bool(re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?", str(u or "")))
@@ -993,10 +958,9 @@ def morning_brief(user, repos, issues, prs, now=None):
         if len(top) == 3: break
     activity = {"repos":len(repos),"open_issues":len(issues),"prs_waiting":len(prs),
                 "stars":sum(int(r.get("stargazers_count") or 0) for r in repos if isinstance(r,dict))}
-    seed = user + json.dumps(activity, sort_keys=True) + "".join(t["url"] for t in top)
     return {"agent":"Second Shift","user":user,"generated_at":now.isoformat(),
             "method":"deterministic sweep via Sprites connector; not AI, no model call",
-            "touch_today":top,"activity":activity,"sweater_seed":hashlib.sha256(seed.encode()).hexdigest()[:16],
+            "touch_today":top,"activity":activity,
             "quiet":len(top)==0}
 
 def fetch_shift(user, transport=None):
@@ -1040,7 +1004,7 @@ def file_brief_issue(s, brief, transport=None):
     lines = [f"Night shift swept @{brief['user']} through the Sprites connector. Touch today:"]
     lines += [f"{i+1}. [{t['kind']}] {t['title']} — {t['where']} — {t['why']} {t['url']}"
               for i,t in enumerate(brief["touch_today"])] or ["Nothing waiting. Quiet night."]
-    lines.append(f"Activity: {brief['activity']} · sweater seed {brief['sweater_seed']}")
+    a=brief['activity']; lines.append(f"Swept: {a['repos']} repos · {a['open_issues']} assigned issues · {a['prs_waiting']} PRs waiting · {a['stars']} stars")
     body = "\n".join(lines)
     _, existing = transport("GET", f"/repos/{repo}/issues?state=all&per_page=100")
     num = None
@@ -1084,8 +1048,7 @@ def page(s, msg="", owner=False, shift=None, shift_user=""):
         output = f"""<aside class=sample aria-label='morning brief'>
 <span class=stamp>Fresh off shift</span><p class=brief-head>Morning brief · <span class=user>@{e(b['user'])}</span></p>
 <ol class=touches>{rows}</ol>
-<div class=sweater>{sweater(b['sweater_seed'])}</div>
-<p class=mut>Knitted from the work — same work, same sweater.</p>
+<div class=stats aria-label='sweep counts'><div><b>{b['activity']['repos']}</b><span>repos swept</span></div><div><b>{b['activity']['open_issues']}</b><span>assigned issues</span></div><div><b>{b['activity']['prs_waiting']}</b><span>PRs waiting</span></div><div><b>{b['activity']['stars']}</b><span>stars</span></div></div>
 {('<form method=post action=/file-brief><input type=hidden name=user value="'+e(b['user'],quote=True)+'"><button class=ok>File this brief as a GitHub issue</button></form>') if can_mutate else ''}
 </aside>"""
     elif shift and not shift.get("ok"):
@@ -1100,8 +1063,7 @@ def page(s, msg="", owner=False, shift=None, shift_user=""):
 <li><span class=n>02</span><a href="https://github.com/apexnexora-ship-it/warrant-hackmas" rel=noopener>warrant-hackmas</a><p>Open issues where you last pushed. Triage one.</p></li>
 <li><span class=n>03</span><a href="https://github.com/apexnexora-ship-it/coderabbit-test-audit" rel=noopener>coderabbit-test-audit</a><p>Quiet for 10 days, issues still open.</p></li>
 </ol>
-<div class=sweater>{sweater('0e01b3197259e038')}</div>
-<p class=mut>Knitted from the work. Yours will differ.</p>
+<div class=stats aria-label='sample sweep counts'><div><b>3</b><span>things flagged</span></div><div><b>#2</b><span>issue filed</span></div><div><b>1</b><span>connector</span></div><div><b>0</b><span>keys on Sprite</span></div></div>
 </aside>"""
     owner_links = ("""<form method=post action=/import-github class=inline><button>Import issues</button></form>
 <form method=post action=/publish class=inline><button>File plan</button></form>""" if can_mutate else
@@ -1117,7 +1079,7 @@ def page(s, msg="", owner=False, shift=None, shift_user=""):
 <section class=hero><div>
 <p class=eyebrow>While you sleep</p>
 <h1>We work<br>the night<br>shift<em>.</em></h1>
-<p class=hero-sub>Type a GitHub username. We sweep it and leave three things worth touching today, plus a sweater knitted from the work.</p>
+<p class=hero-sub>Type a GitHub username. We sweep it and leave three things worth touching today.</p>
 <form method=get action=/ class=sweep id=brief>
 <label for=user>GitHub username</label>
 <div class=sweep-row><input id=user name=user value="{e(shift_user,quote=True)}" placeholder='octocat' maxlength=39 autocomplete=off required>
