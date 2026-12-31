@@ -621,7 +621,7 @@ def sweater(seed):
     h = hashlib.sha256(seed.encode()).hexdigest()
     cols = ["#b3352b","#1e4d3a","#96690f","#31556e","#6e3a5c"]
     base = cols[int(h[0],16) % len(cols)]
-    parts = [f'<svg width="280" height="200" viewBox="0 0 280 200" role="img" aria-label="ugly sweater knitted from agent memory">']
+    parts = [f'<svg width="440" height="314" viewBox="0 0 280 200" role="img" aria-label="ugly sweater knitted from agent memory">']
     # sleeves
     parts.append(f'<path d="M70 45 L25 95 L48 112 L78 78 Z" fill="{base}"/>')
     parts.append(f'<path d="M210 45 L255 95 L232 112 L202 78 Z" fill="{base}"/>')
@@ -665,11 +665,13 @@ a{color:var(--ink);font-weight:650;text-decoration-color:var(--lamp);text-underl
 main{max-width:1120px;margin:0 auto;padding:0 28px 90px}section[id]{scroll-margin-top:90px}
 .dateline{font:700 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0;padding:18px 0 0}
 .tick{color:var(--lamp)}
-.hero{padding:64px 0 48px;border-bottom:3px solid var(--lamp)}
+.hero{padding:34px 0 30px;border-bottom:3px solid var(--lamp);display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
+.sample{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--lamp);padding:22px 24px}
+.sample h2{margin:0 0 4px;font:800 20px var(--sans);letter-spacing:-.02em}.sample ol{margin:14px 0 0;padding:0;list-style:none}.sample li{padding:12px 0;border-top:1px solid var(--line)}.sample .n{font:900 13px var(--mono);color:var(--lamp);margin-right:10px}.sample p{margin:4px 0 0;color:#cfc9ba;font-size:14px}.sample .sweater{text-align:center;margin-top:16px}.sample .sweater svg{width:340px;max-width:100%}
 .eyebrow{font:900 11px var(--mono);letter-spacing:.34em;text-transform:uppercase;color:var(--lamp);margin:0 0 20px}
-.hero h1{margin:0;font:900 clamp(56px,10vw,124px)/.92 var(--sans);letter-spacing:-.045em;text-transform:uppercase}
-.hero-sub{margin:28px 0 0;font-size:18px;color:#cfc9ba;max-width:58ch}
-.sweep{margin-top:36px;max-width:640px}.sweep label{font:800 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.hero h1{margin:0;font:900 clamp(46px,6.5vw,84px)/.95 var(--sans);letter-spacing:-.045em;text-transform:uppercase}
+.hero-sub{margin:18px 0 0;font-size:17px;color:#cfc9ba;max-width:52ch}
+.sweep{margin-top:24px;max-width:560px}.sweep label{font:800 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
 .sweep-row{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap}
 input,button,textarea,select{min-height:52px;font:inherit;border:1.5px solid var(--line);border-radius:0;background:var(--panel);color:var(--ink);padding:10px 14px}
 .sweep-row input{flex:1;min-width:220px;font:700 18px var(--mono)}
@@ -678,20 +680,20 @@ button{cursor:pointer;font-weight:800;border:1.5px solid var(--ink);padding:10px
 button:hover{background:var(--ink);color:var(--paper)}
 button.ok{background:var(--lamp);border-color:var(--lamp);color:#14171d}button.ok:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .mut{color:var(--mut);font-size:13px}.msg{border-left:3px solid var(--lamp);padding:6px 0 6px 16px;margin:24px 0 0;font-weight:600}
-.brief{padding:40px 0;border-bottom:1px solid var(--line)}
+.brief{padding:28px 0;border-bottom:1px solid var(--line)}
 .brief-head{font:900 11px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--lamp);margin:0 0 8px}
 .lede{font-size:17px;color:#cfc9ba;max-width:60ch}
 .touches{list-style:none;margin:0;padding:0}
-.touch{display:grid;grid-template-columns:110px 1fr;gap:28px;padding:28px 0;border-top:1px solid var(--line);align-items:start}
+.touch{display:grid;grid-template-columns:90px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--line);align-items:start}
 .num{font:900 64px/.9 var(--sans);letter-spacing:-.05em;color:var(--lamp);font-variant-numeric:tabular-nums}
 .kind{font:800 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin:4px 0 8px}
 .touch h3{margin:0 0 8px;font:800 clamp(22px,3vw,32px)/1.1 var(--sans);letter-spacing:-.03em}
 .why{margin:0;color:#cfc9ba;font-size:16px;max-width:62ch}
-.sweater-row{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:center;margin-top:36px;background:var(--panel);padding:32px;border:1px solid var(--line)}
-.sweater svg{max-width:100%;height:auto;width:260px}
+.sweater-row{display:grid;grid-template-columns:440px 1fr;gap:40px;align-items:center;margin-top:28px;background:var(--panel);padding:28px;border:1px solid var(--line)}
+.sweater svg{max-width:100%;height:auto;width:420px}
 .sweater-row h2{margin:0 0 10px;font:800 26px var(--sans);letter-spacing:-.03em}
 .sweater-row p{color:#cfc9ba}
-.panel{border-top:2px solid var(--ink);padding:30px 0 36px;margin-top:56px}
+.panel{border-top:2px solid var(--ink);padding:24px 0 28px;margin-top:36px}
 .panel h2{margin:0 0 16px;font:800 26px var(--sans);letter-spacing:-.035em}
 .panel ul{margin:0;padding:0;list-style:none}.panel li{padding:9px 0;border-top:1px solid var(--line)}
 .panel form{margin-top:14px}.sub{color:var(--mut);max-width:72ch}
@@ -700,6 +702,7 @@ button.ok{background:var(--lamp);border-color:var(--lamp);color:#14171d}button.o
 footer{border-top:3px solid var(--lamp);margin-top:64px;padding-top:20px;color:var(--mut);font-size:13px;display:flex;gap:26px;flex-wrap:wrap}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hero{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}.touch{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
 @media(max-width:760px){.touch{grid-template-columns:64px 1fr;gap:16px}.num{font-size:40px}.sweater-row{grid-template-columns:1fr}.topbar{position:static}.topbar nav{order:3;width:100%;margin-left:0}}
 @media(max-width:560px){main{padding:0 18px 64px}.topbar-in{padding:12px 18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
@@ -1043,6 +1046,12 @@ def file_brief_issue(s, brief, transport=None):
     return {"ok":ok,"action":action,"issue":issue.get("html_url") if isinstance(issue,dict) else None,"readback":readback}
 
 
+def _wib(ts):
+    try:
+        return datetime.fromisoformat(str(ts).replace("Z","+00:00")).astimezone(timezone(timedelta(hours=7))).strftime("%d %b %H:%M")
+    except Exception:
+        return str(ts)[:16].replace("T"," ")
+
 def page(s, msg="", owner=False, shift=None, shift_user=""):
     can_mutate = LOCAL_DEMO or owner
     conn = connectors(); e = html.escape
@@ -1065,8 +1074,7 @@ def page(s, msg="", owner=False, shift=None, shift_user=""):
     elif shift and not shift.get("ok"):
         brief_html = f"<section class=brief><p class=msg role=status>Shift could not sweep: {e(str(shift.get('error','')))}. Outside a Sprite the connector honestly reads unavailable-local.</p></section>"
     else:
-        brief_html = """<section class=brief><p class=brief-head>No sweep yet tonight</p>
-<p class=lede>Enter a public GitHub username. The shift sweeps repos, assigned issues, and PRs waiting on review — through the Sprites connector, key off the Sprite — and leaves three things worth touching today.</p></section>"""
+        brief_html = "" 
     owner_html = ""
     if can_mutate:
         ranked, blocks = plan(s)
@@ -1083,30 +1091,40 @@ def page(s, msg="", owner=False, shift=None, shift_user=""):
     body = f"""</style><a class=skiplink href=#main>Skip to brief</a>
 <header class=topbar><div class=topbar-in><div class=wordmark>SECOND&nbsp;SHIFT<small>night crew · est. tonight</small></div>
 <nav><a href=#brief>Brief</a><a href=#connector>Connector</a><a href=#memory>Log</a></nav>
-{'' if can_mutate else '<form method=post action=/unlock class=inline><input type=password name=token placeholder="owner token" autocomplete=off aria-label="owner token to unlock"><button>Unlock</button></form>'}
 <span class=badge>{'connector LIVE' if live else 'local demo · not LIVE yet'}</span></div></header>
 <main id=main tabindex=-1>
 <p class=dateline>Fly.io Hack-mas · {now_local.strftime('%a %d %b %Y')} · shift clock <span class=tick id=tick>{now_local.strftime('%H:%M')}</span> WIB{' · read-only demo' if not can_mutate else ''}</p>
-<section class=hero>
+<section class=hero><div>
 <p class=eyebrow>While you sleep</p>
 <h1>We work<br>the night<br>shift.</h1>
-<p class=hero-sub>Second Shift lives on a Fly Sprite. It sweeps your public GitHub through a Sprites connector — the key never enters the Sprite — and leaves a morning brief: three things worth touching today, and a sweater knitted from the work.</p>
+<p class=hero-sub>An agent on a Fly Sprite sweeps your GitHub overnight and leaves three things worth touching today.</p>
 <form method=get action=/ class=sweep id=brief>
 <label for=user>GitHub username</label>
 <div class=sweep-row><input id=user name=user value="{e(shift_user,quote=True)}" placeholder='octocat' maxlength=39 autocomplete=off required>
 <button class=ok>Start the sweep</button></div>
-<p class=mut>Public data only. Nothing is sent, saved, or mutated for visitors.</p></form>
-</section>
+<p class=mut>Public data only. Nothing saved for visitors.</p></form></div>
+<aside class=sample aria-label='sample morning brief'>
+<p class=brief-head>Last night's brief · real, filed</p>
+<h2>Morning brief for @apexnexora-ship-it</h2>
+<p><a href="https://github.com/apexnexora-ship-it/warrant-hackmas/issues/2" rel=noopener>Read it on GitHub, issue #2</a></p>
+<ol>
+<li><span class=n>01</span><a href="https://github.com/apexnexora-ship-it/warrant-hackmas/issues/1" rel=noopener>Ship Warrant Hack-mas submission before deadline</a><p>Assigned, untouched. One comment restarts it.</p></li>
+<li><span class=n>02</span><a href="https://github.com/apexnexora-ship-it/warrant-hackmas" rel=noopener>warrant-hackmas</a><p>Open issues where you last pushed. Triage one.</p></li>
+<li><span class=n>03</span><a href="https://github.com/apexnexora-ship-it/coderabbit-test-audit" rel=noopener>coderabbit-test-audit</a><p>Quiet for 10 days, issues still open.</p></li>
+</ol>
+<div class=sweater>{sweater('0e01b3197259e038')}</div>
+<p class=mut>Knitted from that night's work. Yours will differ.</p>
+</aside></section>
 {f'<p class=msg role=status>{e(msg)}</p>' if msg else ''}
 {brief_html}
 {owner_html}
 <section class=panel id=connector aria-label='connectors'><h2>The connector does the work</h2>
-<p class=sub>Every sweep calls GitHub through the Sprites gateway. Status is a read-only check, cached 300s. Outside a Sprite this honestly reads unavailable-local. <code>live_on_sprite: false</code> in /api/evidence by design — the app refuses to self-certify; proof is this public sprites.app URL plus connector LIVE 200.</p>
+<p class=sub>GitHub calls go through the Sprites connector, so the key never enters the Sprite.</p>
 <ul>{cn}</ul></section>
 <section class=panel id=memory aria-label='shift log'><h2>Shift log</h2>
-<p>{len(s['audit'])} audited events · hash chain <b>{'intact' if verify_audit(s) else 'BROKEN'}</b>{' · seed-only view, private events withheld' if s.get('audit_view') else ''}</p>
-<ul>{''.join(f"<li><time>{e(a['ts'][:16].replace('T',' '))}</time> {e(a['event'])}</li>" for a in s['audit'][-8:][::-1]) or '<li>Quiet so far.</li>'}</ul></section>
-<footer><span>Second Shift · Hack-mas 2026</span><a href=/api/brief>/api/brief</a><a href=/api/evidence>/api/evidence</a><a href=/health>/health</a><span>Clock out. We clock in.</span></footer>
+<p>{len(s['audit'])} event{'' if len(s['audit'])==1 else 's'} logged{' · private events withheld' if s.get('audit_view') else ''}</p>
+<ul>{''.join(f"<li><time>{e(_wib(a['ts']))} WIB</time> {e(a['event'])}</li>" for a in s['audit'][-8:][::-1]) or '<li>Quiet so far.</li>'}</ul></section>
+<footer><span>Second Shift · Hack-mas 2026</span><a href=/api/brief>/api/brief</a><a href=/api/evidence>/api/evidence</a><a href=/health>/health</a><span>Clock out. We clock in.</span>{'' if can_mutate else '<form method=post action=/unlock class=inline><input type=password name=token placeholder="owner" autocomplete=off aria-label="owner token to unlock"><button>Unlock</button></form>'}</footer>
 </main><script src=/app.js defer></script></html>"""
     return head + CSS + body
 
