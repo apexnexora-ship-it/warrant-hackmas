@@ -843,6 +843,51 @@ def plan_states(s, now=None):
         out.append({"id":c["id"],"title":c["title"],"state":_token(state),"score":sc})
     return out
 
+def agent_brief(s, now=None):
+    """Deterministic agent loop, recomputed on every read — no model, no
+    hidden state: today's decision, nearest deadline, evidence receipts
+    older than 24h that need re-verifying, and paid-entry traps refused.
+    It recommends; only the owner approves, sends, or pays."""
+    now = now or datetime.now(timezone.utc)
+    ranked, blocks = plan(s, now)
+    today = None
+    if blocks:
+        b = blocks[0]
+        today = {"id":b["id"],"title":b["title"],"start":b["start"],"mins":b["mins"],
+                 "score":b["score"],"deadline":b["deadline"],
+                 "action":f"Work {b['title']} at {b['start']} for {b['mins']} min, then mark Done."}
+    elif ranked:
+        (sc, _), c = ranked[0]
+        today = {"id":c["id"],"title":c["title"],"start":None,"mins":0,"score":sc,
+                 "deadline":c["deadline"],"action":_next(c, sc)}
+    live = [c for c in s["commitments"] if c["status"] in ("open","approved")
+            and float(c.get("cost",0)) <= 0]
+    nearest = None
+    if live:
+        c = min(live, key=lambda x: x["deadline"])
+        nearest = {"id":c["id"],"title":c["title"],"deadline":c["deadline"],
+                   "countdown":_countdown(c, now),
+                   "days_left":round((datetime.fromisoformat(c["deadline"])-now).total_seconds()/86400,1)}
+    stale = []
+    for c in s["commitments"]:
+        v = c.get("evidence_verified")
+        if c["status"] in ("done","skipped") or not isinstance(v, dict): continue
+        try: age_h = (now - datetime.fromisoformat(str(v.get("checked_at","")))).total_seconds()/3600
+        except Exception: continue
+        if age_h > 24:
+            stale.append({"id":c["id"],"title":c["title"],"checked_at":v.get("checked_at"),
+                          "age_hours":round(age_h,1),
+                          "action":"Re-verify evidence: receipt is over 24h old."})
+    traps = [{"id":c["id"],"title":c["title"],"cost":float(c.get("cost",0)),
+              "score":score(c, s["weights"], now)[0],
+              "action":"Refused: paid entry is a hard SKIP, whatever the prize."}
+             for c in s["commitments"] if float(c.get("cost",0)) > 0]
+    actions = ([today["action"]] if today else ["Nothing worth doing today. Rest."]) \
+        + [x["action"] + f" ({x['title']})" for x in stale]
+    return {"generated_at":now.isoformat(),"method":"deterministic rules, recomputed per read; not AI, no model call",
+            "today_decision":today,"nearest_deadline":nearest,
+            "stale_evidence":stale,"traps_rejected":traps,"next_actions":actions}
+
 def plan_ics(s, now=None):
     """Calendar export of today's plan blocks (WIB). Real output, not a badge."""
     _,blocks=plan(s,now); loc=(now or datetime.now(timezone.utc)).astimezone(timezone(timedelta(hours=7))); day=loc.date()+(timedelta(days=1) if (loc.hour,loc.minute)>=(16,30) else timedelta(0))
@@ -891,6 +936,20 @@ def public_state(s):
         a["hash"]=hashlib.sha256(f"{prev}|{a['ts']}|{a['event']}".encode()).hexdigest(); prev=a["hash"]
     out["audit_view"]="seed-only, rechained for display; private events withheld"
     return out
+
+def agent_brief_panel(s):
+    """Rendered agent loop. Same data as /api/brief agent_brief."""
+    e = html.escape; ab = agent_brief(s); t, n = ab["today_decision"], ab["nearest_deadline"]
+    rows = [f"<li><b>Today:</b> {e(t['action']) if t else 'Nothing worth doing. Rest.'}</li>"]
+    if n: rows.append(f"<li><b>Nearest deadline:</b> {e(n['title'])} · {e(n['countdown'])} · {e(n['deadline'][:16].replace('T',' '))}</li>")
+    for x in ab["stale_evidence"]:
+        rows.append(f"<li><b>Stale evidence:</b> {e(x['title'])} — receipt {x['age_hours']}h old, re-verify before trusting the score.</li>")
+    if not ab["stale_evidence"]: rows.append("<li><b>Evidence:</b> no receipt older than 24h.</li>")
+    for x in ab["traps_rejected"]:
+        rows.append(f"<li><b>Trap refused:</b> {e(x['title'])} — paid entry, score {x['score']}, never enters the plan.</li>")
+    return ("<section class=panel aria-label='agent brief'><h2>Agent brief</h2>"
+            "<p class=sub>Recomputed on every read by deterministic rules — not AI, no model call. "
+            "It recommends; only the owner approves, sends, or pays.</p><ul>" + "".join(rows) + "</ul></section>")
 
 def page(s, msg="", owner=False):
     can_mutate = LOCAL_DEMO or owner  # visitor unauth: read-only, unlock is the only mutation-adjacent form
@@ -971,6 +1030,7 @@ def page(s, msg="", owner=False):
 {f'<p class=msg role=status>{e(msg)}</p>' if msg else ''}
 <section class=planstrip id=plan><h2><span>{'Tomorrow’s plan · from 09:00' if (now_local.hour,now_local.minute)>=(16,30) else 'Today’s plan'}</span><span>{len(blocks)} block(s) · evidence-checked first</span></h2>
 <ul class=plan>{bl or '<li>Nothing worth doing. Rest.</li>'}</ul></section>
+{agent_brief_panel(s)}
 
 <h2 class=sec id=queue>Decision queue</h2>
 <div class=filters role=group aria-label='filter queue'><button type=button data-filter=ALL aria-pressed=true>All</button><button type=button data-filter=DO aria-pressed=false>✓ DO</button><button type=button data-filter=CHECK aria-pressed=false>! CHECK</button><button type=button data-filter=SKIP aria-pressed=false>× SKIP</button><input id=q type=search placeholder='Search queue…' aria-label='search queue'></div>
@@ -1105,7 +1165,7 @@ class H(BaseHTTPRequestHandler):
             return self.send_body(200, json.dumps({"ok":True,"audit_valid":verify_audit(full)}).encode(), "application/json")
         if path == "/api/brief":
             ranked, blocks = plan(s)
-            body = json.dumps({"agent":"Warrant","plan":blocks,
+            body = json.dumps({"agent":"Warrant","agent_brief":agent_brief(s),"plan":blocks,
               "ranked":[{"title":c["title"],"score":sc,"why":why,"evidence":c["evidence"],"deadline":c["deadline"]} for (sc,why),c in ranked],
               "proof_packets":[proof_packet(s,c) for c in s["commitments"]],
               "plan_states":plan_states(s),

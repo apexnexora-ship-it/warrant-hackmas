@@ -456,3 +456,25 @@ class TC16(unittest.TestCase):
         for doc in ("README.md","DEMO-SILENT.md"):
             text=open(os.path.join(root,doc)).read()
             self.assertNotIn("DEPLOY.md",text); self.assertNotIn("SUBMIT-DRAFT.md",text)
+
+class TestAgentBrief(unittest.TestCase):
+    def test_brief_shape_and_trap(self):
+        ab=agent.agent_brief(copy.deepcopy(SEED),now)
+        self.assertEqual(ab["today_decision"]["id"],"hackmas")
+        self.assertEqual(ab["nearest_deadline"]["id"],"hackmas")
+        self.assertEqual([t["id"] for t in ab["traps_rejected"]],["trap"])
+        self.assertEqual(ab["traps_rejected"][0]["score"],5)
+        self.assertIn("not AI",ab["method"]); self.assertTrue(ab["next_actions"])
+    def test_stale_evidence_over_24h(self):
+        s=copy.deepcopy(SEED)
+        s["commitments"][0]["evidence_verified"]={"url":s["commitments"][0]["evidence"],"status":200,
+          "sha256":"a"*64,"bytes":100,"truncated":False,"title":"Fly Hack-mas","content_type":"text/html",
+          "meta":"","heading":"","keywords":[],"checked_at":"2026-12-28T00:00:00+00:00"}
+        ab=agent.agent_brief(s,now)
+        self.assertEqual([x["id"] for x in ab["stale_evidence"]],["hackmas"])
+        self.assertGreater(ab["stale_evidence"][0]["age_hours"],24)
+        s["commitments"][0]["evidence_verified"]["checked_at"]="2026-12-29T12:00:00+00:00"
+        self.assertEqual(agent.agent_brief(s,now)["stale_evidence"],[])
+    def test_panel_rendered(self):
+        h=page(copy.deepcopy(SEED))
+        self.assertIn("Agent brief",h); self.assertIn("Trap refused",h); self.assertIn("not AI",h)
